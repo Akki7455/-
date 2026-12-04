@@ -59,6 +59,29 @@
             opacity: 0.92;
         }
 
+        .paid-success-banner {
+            display: none;
+            background: #dcfce7;
+            border: 2px solid #16a34a;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
+        }
+
+        .paid-success-banner h3 {
+            margin: 0 0 6px 0;
+            color: #14532d;
+            font-size: 1.15rem;
+        }
+
+        .paid-success-banner p {
+            margin: 0 0 12px 0;
+            color: #166534;
+            font-size: 0.9rem;
+        }
+
         .class-tabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -498,20 +521,16 @@
             padding: 16px;
             margin-top: 16px;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 14px;
+            text-align: center;
+            gap: 12px;
             box-shadow: 0 2px 6px rgba(0,0,0,0.05);
         }
 
         .bottom-info {
-            font-size: 0.9rem;
-            line-height: 1.4;
-        }
-
-        .bottom-info strong {
             font-size: 1.05rem;
+            font-weight: 700;
             color: var(--primary);
         }
 
@@ -519,8 +538,8 @@
             background: linear-gradient(135deg, #16a34a, #15803d);
             color: #ffffff;
             border: none;
-            padding: 14px 24px;
-            font-size: 1.05rem;
+            padding: 14px 36px;
+            font-size: 1.1rem;
             font-weight: 700;
             border-radius: 10px;
             cursor: pointer;
@@ -559,6 +578,7 @@
                 overflow: visible !important;
             }
             .header-banner,
+            .paid-success-banner,
             .class-tabs,
             .card:not(.print-card),
             .card.print-card > h2,
@@ -633,6 +653,13 @@
     <div class="header-banner">
         <h1>प्रधानमंत्री पोषण शक्ती निर्माण योजना</h1>
         <p>मासिक प्रपत्र 'ब' स्वयंचलित कॅल्क्युलेटर</p>
+    </div>
+
+    <!-- Top Paid Success Banner (Appears after Razorpay redirect) -->
+    <div class="paid-success-banner" id="paidTopBanner">
+        <h3>✅ पेमेंट यशस्वी झाले!</h3>
+        <p>आता तुमची प्रपत्र 'ब' ची १ पानाची A4 PDF डाउनलोड करण्यासाठी खालील बटणावर क्लिक करा.</p>
+        <button type="button" class="btn-pay-green" onclick="handleDownloadClick()">📥 Download PDF</button>
     </div>
 
     <div class="class-tabs">
@@ -814,18 +841,16 @@
         </div>
     </div>
 
-    <!-- Bottom Payment & PDF Download Section -->
+    <!-- Bottom Payment / Download Section -->
     <div class="bottom-download-box">
-        <div class="bottom-info">
-            <div>एकूण ताटे: <strong id="bottomPlates">0</strong> (<span id="bottomDays">0</span> दिवस)</div>
-            <div style="color:#475569; font-size:0.82rem;">पेमेंट पूर्ण होताच प्रपत्र 'ब' ची १ पानाची A4 PDF आपोआप डाउनलोड होईल</div>
-        </div>
-        <button type="button" class="btn-pay-green" onclick="proceedToRazorpayLink()">💳 Pay Now (₹१७) &amp; Download PDF</button>
+        <div class="bottom-info" id="bottomInfoText">फक्त १७ रुपये मध्ये PDF डाउनलोड करा</div>
+        <button type="button" class="btn-pay-green" id="bottomActionBtn" onclick="handleBottomButtonClick()">Pay Now</button>
     </div>
 </div>
 
 <script>
     const RAZORPAY_PAYMENT_LINK = "https://rzp.io/rzp/TqvqNynz";
+    const PAID_UNLOCK_KEY = "pm_poshan_paid_unlocked";
 
     const ITEMS = [
         "तांदूळ", "मूगडाळ", "तूरडाळ", "मसूरडाळ", "मटकी", "वाटाणा",
@@ -886,6 +911,7 @@
     const STORAGE_KEY = "pm_poshan_v3";
     let currentGroup = "1_5";
     let isCalendarOpen = false;
+    let isPaidUnlocked = false;
 
     let appStore = {
         profile: {
@@ -1223,8 +1249,6 @@
         document.getElementById("topWorkingDays").innerText = workingDays;
         document.getElementById("topCookedDays").innerText = cookedDays;
         document.getElementById("topTotalPresent").innerText = totalPresent;
-        document.getElementById("bottomPlates").innerText = totalPresent;
-        document.getElementById("bottomDays").innerText = cookedDays;
 
         document.getElementById("repSchoolName").innerText = schoolName;
         document.getElementById("repTaluka").innerText = talukaName;
@@ -1295,11 +1319,43 @@
         persistStore();
     }
 
-    function proceedToRazorpayLink() {
-        saveSchoolProfile();
-        saveActiveSelection();
-        updateReport();
-        window.location.href = RAZORPAY_PAYMENT_LINK;
+    function syncPaymentUIState() {
+        const topBanner = document.getElementById("paidTopBanner");
+        const bottomInfo = document.getElementById("bottomInfoText");
+        const bottomBtn = document.getElementById("bottomActionBtn");
+
+        if (isPaidUnlocked) {
+            topBanner.style.display = "block";
+            bottomInfo.innerText = "✅ पेमेंट यशस्वी झाले आहे! खालील बटण दाबून PDF डाउनलोड करा";
+            bottomBtn.innerText = "📥 Download PDF";
+        } else {
+            topBanner.style.display = "none";
+            bottomInfo.innerText = "फक्त १७ रुपये मध्ये PDF डाउनलोड करा";
+            bottomBtn.innerText = "Pay Now";
+        }
+    }
+
+    function handleBottomButtonClick() {
+        if (isPaidUnlocked) {
+            handleDownloadClick();
+        } else {
+            saveSchoolProfile();
+            saveActiveSelection();
+            updateReport();
+            window.location.href = RAZORPAY_PAYMENT_LINK;
+        }
+    }
+
+    function handleDownloadClick() {
+        triggerOfficialPDFPrint();
+        // Reset unlock state after download so next month / next report requires payment again
+        setTimeout(() => {
+            isPaidUnlocked = false;
+            try {
+                localStorage.removeItem(PAID_UNLOCK_KEY);
+            } catch (e) {}
+            syncPaymentUIState();
+        }, 2000);
     }
 
     function triggerOfficialPDFPrint() {
@@ -1319,12 +1375,24 @@
     function checkPaymentReturn() {
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("paid") === "1") {
+            isPaidUnlocked = true;
+            try {
+                localStorage.setItem(PAID_UNLOCK_KEY, "1");
+            } catch (e) {}
+
             const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
             window.history.replaceState({}, document.title, cleanUrl);
+        } else {
+            try {
+                if (localStorage.getItem(PAID_UNLOCK_KEY) === "1") {
+                    isPaidUnlocked = true;
+                }
+            } catch (e) {}
+        }
 
-            setTimeout(() => {
-                triggerOfficialPDFPrint();
-            }, 600);
+        syncPaymentUIState();
+        if (isPaidUnlocked) {
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
     }
 
