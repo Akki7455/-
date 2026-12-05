@@ -2267,20 +2267,31 @@
     async function renderElementToPDFPage(pdf, element, orientation, isFirstPage) {
         const clone = element.cloneNode(true);
         const targetWidth = orientation === "portrait" ? 794 : 1123;
-        clone.style.position = "fixed";
-        clone.style.left = "-9999px";
-        clone.style.top = "0";
+        const holder = document.createElement("div");
+        holder.style.position = "fixed";
+        holder.style.left = "0";
+        holder.style.top = "0";
+        holder.style.width = targetWidth + "px";
+        holder.style.height = "auto";
+        holder.style.overflow = "visible";
+        holder.style.background = "#ffffff";
+        holder.style.zIndex = "9990";
+        holder.style.pointerEvents = "none";
+
         clone.style.width = targetWidth + "px";
         clone.style.minWidth = targetWidth + "px";
         clone.style.background = "#ffffff";
         clone.style.padding = "18px";
-        clone.style.zIndex = "-1";
-        document.body.appendChild(clone);
+        holder.appendChild(clone);
+        document.body.appendChild(holder);
+
+        await new Promise(r => setTimeout(r, 80));
 
         try {
             const canvas = await html2canvas(clone, {
-                scale: 2,
+                scale: 1.8,
                 useCORS: true,
+                logging: false,
                 backgroundColor: "#ffffff",
                 width: targetWidth,
                 windowWidth: targetWidth
@@ -2308,7 +2319,9 @@
             const imgData = canvas.toDataURL("image/jpeg", 0.95);
             pdf.addImage(imgData, "JPEG", xOffset, margin, imgW, imgH);
         } finally {
-            document.body.removeChild(clone);
+            if (holder && holder.parentNode) {
+                holder.parentNode.removeChild(holder);
+            }
         }
     }
 
@@ -2324,7 +2337,8 @@
         overlay.style.display = "flex";
 
         try {
-            await syncReportToRealtimeDB();
+            // Fire-and-forget cloud sync so slow network never blocks PDF download
+            syncReportToRealtimeDB().catch(e => console.warn("Background sync:", e));
 
             const { jsPDF } = window.jspdf;
             const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
