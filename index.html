@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>प्रपत्र 'ब' - प्रधानमंत्री पोषण शक्ती निर्माण योजना</title>
+    <title>प्रपत्र 'ब' व केंद्र एकत्रीकरण - प्रधानमंत्री पोषण शक्ती निर्माण योजना</title>
     <style>
         :root {
             --primary: #1e3a8a;
@@ -33,7 +33,7 @@
         }
 
         .container {
-            max-width: 1050px;
+            max-width: 1120px;
             margin: 0 auto;
         }
 
@@ -84,14 +84,14 @@
 
         .class-tabs {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            grid-template-columns: 1fr 1fr 1.15fr;
+            gap: 8px;
             margin-bottom: 16px;
         }
 
         .tab-btn {
-            padding: 12px;
-            font-size: 1rem;
+            padding: 12px 8px;
+            font-size: 0.95rem;
             font-weight: 700;
             border-radius: 10px;
             border: 2px solid var(--primary);
@@ -105,6 +105,17 @@
             background: var(--primary);
             color: white;
             box-shadow: 0 4px 8px rgba(30, 58, 138, 0.25);
+        }
+
+        .tab-btn.kendra-tab {
+            border-color: #0f766e;
+            color: #0f766e;
+        }
+
+        .tab-btn.kendra-tab.active {
+            background: #0f766e;
+            color: white;
+            box-shadow: 0 4px 8px rgba(15, 118, 110, 0.25);
         }
 
         .card {
@@ -153,13 +164,13 @@
             background: #fff;
         }
 
-        .save-badge {
+        .cloud-badge {
             font-size: 0.78rem;
-            background: #dcfce7;
-            color: #166534;
-            padding: 3px 8px;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 10px;
             border-radius: 12px;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .stats-strip {
@@ -391,6 +402,22 @@
             border-radius: 8px;
             font-size: 0.85rem;
             margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn-fetch-prev {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
         }
 
         .stock-grid {
@@ -559,304 +586,651 @@
             transform: scale(0.98);
         }
 
+        .btn-pay-green:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        /* Coupon Box Styling */
+        .coupon-toggle-link {
+            background: none;
+            border: none;
+            color: #2563eb;
+            text-decoration: underline;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .coupon-input-row {
+            display: none;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .coupon-input-row input {
+            padding: 9px 12px;
+            border: 1.5px solid #94a3b8;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            width: 175px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .btn-apply-coupon {
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        /* Kendra Dashboard Specific Styles */
+        .kendra-controls-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            margin-top: 12px;
+        }
+
+        .btn-kendra-fetch {
+            background: #0f766e;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            cursor: pointer;
+        }
+
+        .btn-kendra-print {
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-kendra-print:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        .btn-kendra-print-all {
+            background: #15803d;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .btn-kendra-print-all:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        .kendra-pay-box {
+            background: #f0fdfa;
+            border: 2px solid #14b8a6;
+            border-radius: 10px;
+            padding: 14px;
+            margin-top: 14px;
+            text-align: center;
+        }
+
+        .kendra-report-block {
+            background: white;
+            border: 1px solid #94a3b8;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 18px;
+        }
+
+        .kendra-report-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .kendra-sheet {
+            min-width: 960px;
+            background: white;
+            padding: 10px;
+        }
+
+        .kendra-hdr-top {
+            text-align: center;
+            line-height: 1.35;
+            margin-bottom: 6px;
+        }
+
+        .kendra-hdr-dept {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .kendra-hdr-scheme {
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .kendra-hdr-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+
+        .kendra-hdr-meta {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin: 6px 0;
+        }
+
+        .kendra-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+        }
+
+        .kendra-table th, .kendra-table td {
+            border: 1px solid #000;
+            padding: 4px 3px;
+            text-align: center;
+        }
+
+        .kendra-table th.vertical-th {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            height: 68px;
+            white-space: nowrap;
+            padding: 4px 2px;
+        }
+
+        .kendra-table td.school-col {
+            text-align: left;
+            padding-left: 6px;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .kendra-table tr.total-row td {
+            font-weight: 800;
+            background: #f8fafc;
+            border-top: 2px solid #000;
+        }
+
+        .school-chip-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .school-chip {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            color: #166534;
+            padding: 4px 10px;
+            border-radius: 16px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .school-chip button {
+            background: none;
+            border: none;
+            color: #dc2626;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 0 2px;
+            font-size: 0.95rem;
+        }
+
+        /* Loading Overlay for Direct PDF Generation */
+        .pdf-loading-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .pdf-loading-box {
+            background: white;
+            padding: 24px 28px;
+            border-radius: 14px;
+            text-align: center;
+            max-width: 340px;
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .pdf-loading-box h4 {
+            margin: 0 0 8px 0;
+            color: #1e3a8a;
+            font-size: 1.1rem;
+        }
+
+        .pdf-loading-box p {
+            margin: 0;
+            color: #475569;
+            font-size: 0.88rem;
+        }
+
         @media (max-width: 600px) {
             .btn-pay-green {
                 width: 100%;
-            }
-        }
-
-        @media print {
-            @page {
-                size: A4 portrait;
-                margin: 6mm 8mm;
-            }
-            html, body {
-                height: auto !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                background: white !important;
-                overflow: visible !important;
-            }
-            .header-banner,
-            .paid-success-banner,
-            .class-tabs,
-            .card:not(.print-card),
-            .card.print-card > h2,
-            .bottom-download-box {
-                display: none !important;
-            }
-            .container {
-                max-width: 100% !important;
-                margin: 0 !important;
-                padding: 0 !important;
-            }
-            .card.print-card {
-                border: none !important;
-                box-shadow: none !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                background: white !important;
-            }
-            .preview-scroll-box {
-                border: none !important;
-                overflow: visible !important;
-            }
-            #report-preview-wrapper {
-                width: 100% !important;
-                min-width: 100% !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-            }
-            .prapatra-title {
-                font-size: 14.5pt !important;
-                margin-bottom: 5px !important;
-            }
-            .school-meta {
-                font-size: 10.5pt !important;
-                margin-bottom: 5px !important;
-            }
-            .official-table {
-                font-size: 10pt !important;
-                margin-bottom: 6px !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-            }
-            .official-table th {
-                padding: 4px 5px !important;
-                line-height: 1.18 !important;
-                font-size: 9.8pt !important;
-            }
-            .official-table td {
-                padding: 4.2px 6px !important;
-                line-height: 1.18 !important;
-            }
-            .cert-line {
-                font-size: 9.8pt !important;
-                margin-top: 6px !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-            }
-            .sign-area {
-                margin-top: 32px !important;
-                font-size: 10.5pt !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
             }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="header-banner">
-        <h1>प्रधानमंत्री पोषण शक्ती निर्माण योजना</h1>
-        <p>मासिक प्रपत्र 'ब' स्वयंचलित कॅल्क्युलेटर</p>
-    </div>
-
-    <!-- Top Paid Success Banner (Appears after Razorpay redirect) -->
-    <div class="paid-success-banner" id="paidTopBanner">
-        <h3>✅ पेमेंट यशस्वी झाले!</h3>
-        <p>आता तुमची प्रपत्र 'ब' ची १ पानाची A4 PDF डाउनलोड करण्यासाठी खालील बटणावर क्लिक करा.</p>
-        <button type="button" class="btn-pay-green" onclick="handleDownloadClick()">📥 Download PDF</button>
-    </div>
-
-    <div class="class-tabs">
-        <button type="button" class="tab-btn active" id="tab_1_5" onclick="switchClassGroup('1_5')">इयत्ता १ ली ते ५ वी</button>
-        <button type="button" class="tab-btn" id="tab_6_8" onclick="switchClassGroup('6_8')">इयत्ता ६ वी ते ८ वी</button>
-    </div>
-
-    <div class="card">
-        <h2>
-            <span>१. शाळेची व महिन्याची माहिती</span>
-            <span class="save-badge" id="saveStatus">✓ माहिती आपोआप सेव्ह होते</span>
-        </h2>
-        <div class="grid-form">
-            <div class="form-group">
-                <label>शाळेचे नाव:</label>
-                <input type="text" id="schoolName" placeholder="उदा. केंद्र शाळा कोते" oninput="saveSchoolProfile(); updateReport();">
-            </div>
-            <div class="form-group">
-                <label>तालुका:</label>
-                <input type="text" id="talukaName" value="राधानगरी" placeholder="तालुका टाइप करा" oninput="saveSchoolProfile(); updateReport();">
-            </div>
-            <div class="form-group">
-                <label>जिल्हा:</label>
-                <input type="text" id="districtName" value="कोल्हापूर" placeholder="जिल्हा टाइप करा" oninput="saveSchoolProfile(); updateReport();">
-            </div>
-            <div class="form-group">
-                <label id="patInputLabel">इ. १ ली ते ५ वी एकूण पट:</label>
-                <input type="number" id="totalPat" value="50" min="0" inputmode="numeric" oninput="saveSchoolProfile(); onPatChange();">
-            </div>
-            <div class="form-group">
-                <label>महिना निवडा:</label>
-                <select id="monthSelect" onchange="saveActiveSelection(); loadMonthWorkspace();">
-                    <option value="0">जानेवारी</option>
-                    <option value="1">फेब्रुवारी</option>
-                    <option value="2">मार्च</option>
-                    <option value="3">एप्रिल</option>
-                    <option value="4">मे</option>
-                    <option value="5">जून</option>
-                    <option value="6">जुलै</option>
-                    <option value="7">ऑगस्ट</option>
-                    <option value="8">सप्टेंबर</option>
-                    <option value="9">ऑक्टोबर</option>
-                    <option value="10" selected>नोव्हेंबर</option>
-                    <option value="11">डिसेंबर</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>वर्ष निवडा:</label>
-                <select id="yearSelect" onchange="saveActiveSelection(); loadMonthWorkspace();">
-                    <option value="2025">२०२५</option>
-                    <option value="2026" selected>२०२६</option>
-                    <option value="2027">२०२७</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>धान्यादी माल प्राप्त दिनांक:</label>
-                <input type="text" id="receivedDate" placeholder="उदा. ०५/११/२०२६" oninput="updateReport()">
-            </div>
-        </div>
-    </div>
-
-    <div class="card">
-        <h2>२. कार्य दिवस व उपस्थिती तपशील</h2>
-        <div class="stats-strip">
-            <div class="stat-box">
-                <span>कार्य दिवस</span>
-                <strong id="topWorkingDays">0</strong>
-            </div>
-            <div class="stat-box">
-                <span>अन्न शिजवलेले दिवस</span>
-                <strong id="topCookedDays">0</strong>
-            </div>
-            <div class="stat-box">
-                <span>एकूण उपस्थिती</span>
-                <strong id="topTotalPresent">0</strong>
-            </div>
-        </div>
-        <button type="button" class="btn-toggle-cal" id="toggleCalBtn" onclick="toggleCalendarSection()">
-            📅 स्थानिक सुट्टी किंवा दैनंदिन उपस्थिती बदलायची असल्यास येथे क्लिक करा ▼
-        </button>
-        <div id="calendarSectionWrapper">
-            <div class="calendar-grid" id="calendarGrid"></div>
-        </div>
-    </div>
-
-    <div class="card">
-        <h2>३. मागील शिल्लक व प्राप्त माल (कि.ग्रॅ. मध्ये)</h2>
-        <div class="auto-stock-banner" id="prevMonthStatusText">
-            मागील महिन्याची माहिती तपासत आहे...
-        </div>
-        <div class="stock-grid" id="stockInputGrid"></div>
-    </div>
-
-    <div class="card print-card">
-        <h2>४. प्रपत्र 'ब' प्रिव्ह्यू (डावीकडे-उजवीकडे सरकवून पहा)</h2>
-        <div class="preview-scroll-box">
-            <div id="report-preview-wrapper">
-                <div class="prapatra-title" id="repMainTitle">प्रधानमंत्री पोषण शक्ती निर्माण योजना १ ते ५ प्रपत्र ब</div>
-                
-                <div class="school-meta">
-                    <div>शाळा: <span id="repSchoolName">_________________________</span></div>
-                    <div>तालुका: <span id="repTaluka">राधानगरी</span> &nbsp;&nbsp;&nbsp; जिल्हा: <span id="repDistrict">कोल्हापूर</span></div>
-                </div>
-
-                <table class="official-table">
-                    <tr>
-                        <td colspan="2"><strong id="repPatLabel">इ. १ ली ते ५ वी चा पट:</strong> <span id="repPat">0</span></td>
-                        <td colspan="2"><strong>महिन्यातील एकूण उपस्थित विद्यार्थी:</strong> <span id="repTotalPresent">0</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>महिना:</strong> <span id="repMonth">-</span></td>
-                        <td><strong>वर्ष:</strong> <span id="repYear">-</span></td>
-                        <td colspan="2"><strong>एकूण कार्य दिवस:</strong> <span id="repWorkingDays">0</span></td>
-                    </tr>
-                    <tr>
-                        <td colspan="2"><strong>तांदूळ, धान्यादी माल प्राप्त दिनांक:</strong> <span id="repRecDate">-</span></td>
-                        <td colspan="2"><strong>अन्न शिजवून दिलेले दिवस:</strong> <span id="repCookedDays">0</span></td>
-                    </tr>
-                </table>
-
-                <table class="official-table">
-                    <thead>
-                        <tr>
-                            <th>अ.क्र</th>
-                            <th>वस्तूचे नाव</th>
-                            <th>मागील शिल्लक वस्तू (कि.ग्रॅ.)</th>
-                            <th>चालू महिना प्राप्त वस्तू (कि.ग्रॅ.)</th>
-                            <th>एकूण वस्तू (कि.ग्रॅ.)</th>
-                            <th>शिजवण्यासाठी वापरलेल्या वस्तू (कि.ग्रॅ.)</th>
-                            <th>शिल्लक वस्तू (कि.ग्रॅ.)</th>
-                            <th>शेरा</th>
-                        </tr>
-                        <tr style="background:#f1f5f9; font-size:0.8rem;">
-                            <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th>
-                        </tr>
-                    </thead>
-                    <tbody id="repMainBody"></tbody>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td class="text-left">या महिन्यातील ताटांची संख्या</td>
-                            <td colspan="4" class="num-right"><strong id="repPlates">0</strong></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td class="text-left">इंधन व भाजीपाल्यासाठी खर्च केलेले अनुदान</td>
-                            <td colspan="4"></td>
-                            <td class="text-left">दर</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td class="text-left">स्वयंपाकी तथा मदतनीस संख्या</td>
-                            <td colspan="4"></td>
-                            <td class="text-left">दर</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>4</td>
-                            <td class="text-left">स्वयंपाकी तथा मदतनीस मानधन रुपये</td>
-                            <td colspan="4"></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <div class="cert-line">
-                    प्रमाणित करण्यात येते की, वर नमूद केलेली माहिती नोंदवही वरून घेतली असून ती तपासली आहे व बरोबर आहे.
-                </div>
-
-                <div class="sign-area">
-                    <div>दिनांक: _______________</div>
-                    <div>मुख्याध्यापक सही व शिक्का</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Bottom Payment / Download Section -->
-    <div class="bottom-download-box">
-        <div class="bottom-info" id="bottomInfoText">फक्त १७ रुपये मध्ये PDF डाउनलोड करा</div>
-        <button type="button" class="btn-pay-green" id="bottomActionBtn" onclick="handleBottomButtonClick()">Pay Now</button>
+<div class="pdf-loading-overlay" id="pdfLoadingOverlay">
+    <div class="pdf-loading-box">
+        <h4>⏳ PDF तयार होत आहे...</h4>
+        <p id="pdfLoadingMsg">कृपया २-३ सेकंद थांबा, फाईल थेट डाउनलोड होईल.</p>
     </div>
 </div>
 
+<div class="container">
+    <div class="header-banner">
+        <h1>प्रधानमंत्री पोषण शक्ती निर्माण योजना</h1>
+        <p>मासिक प्रपत्र 'ब' व केंद्र एकत्रीकरण (८ अहवाल) प्रणाली</p>
+    </div>
+
+    <!-- Top Paid / Coupon Unlocked Banner -->
+    <div class="paid-success-banner" id="paidTopBanner">
+        <h3 id="paidBannerTitle">✅ पेमेंट यशस्वी झाले!</h3>
+        <p>आता तुमची प्रपत्र 'ब' ची १ पानाची A4 PDF थेट डाउनलोड करण्यासाठी खालील बटणावर क्लिक करा.</p>
+        <button type="button" class="btn-pay-green" onclick="handleDirectSchoolPDFDownload()">📥 Download PDF</button>
+    </div>
+
+    <div class="class-tabs">
+        <button type="button" class="tab-btn active" id="tab_1_5" onclick="switchMainTab('1_5')">इयत्ता १ ते ५</button>
+        <button type="button" class="tab-btn" id="tab_6_8" onclick="switchMainTab('6_8')">इयत्ता ६ ते ८</button>
+        <button type="button" class="tab-btn kendra-tab" id="tab_kendra" onclick="switchMainTab('kendra')">🏢 केंद्र एकत्रीकरण</button>
+    </div>
+
+    <!-- ==================== SCHOOL WORKSPACE SECTION ==================== -->
+    <div id="schoolViewSection">
+        <div class="card">
+            <h2>
+                <span>१. शाळेची व महिन्याची माहिती</span>
+                <span class="cloud-badge" id="cloudSyncStatus">☁️ Firebase क्लाउड जोडलेले</span>
+            </h2>
+            <div class="grid-form">
+                <div class="form-group">
+                    <label>केंद्राचे नाव (केंद्र संकलनासाठी आवश्यक):</label>
+                    <input type="text" id="kendraName" placeholder="उदा. कोते" oninput="saveSchoolIdentityOnly(); updateReport(); schedulePrevMonthLookup(); scheduleCloudSync();">
+                </div>
+                <div class="form-group">
+                    <label>शाळेचे नाव:</label>
+                    <input type="text" id="schoolName" placeholder="उदा. केंद्र शाळा कोते" oninput="saveSchoolIdentityOnly(); updateReport(); schedulePrevMonthLookup(); scheduleCloudSync();">
+                </div>
+                <div class="form-group">
+                    <label>तालुका:</label>
+                    <input type="text" id="talukaName" value="राधानगरी" placeholder="तालुका टाइप करा" oninput="saveSchoolIdentityOnly(); updateReport(); scheduleCloudSync();">
+                </div>
+                <div class="form-group">
+                    <label>जिल्हा:</label>
+                    <input type="text" id="districtName" value="कोल्हापूर" placeholder="जिल्हा टाइप करा" oninput="saveSchoolIdentityOnly(); updateReport();">
+                </div>
+                <div class="form-group">
+                    <label id="patInputLabel">इ. १ ली ते ५ वी एकूण पट:</label>
+                    <input type="number" id="totalPat" value="50" min="0" inputmode="numeric" oninput="saveSchoolIdentityOnly(); onPatChange(); scheduleCloudSync();">
+                </div>
+                <div class="form-group">
+                    <label>महिना निवडा:</label>
+                    <select id="monthSelect" onchange="saveSchoolIdentityOnly(); resetFreshMonthInputs(); loadMonthWorkspace(); scheduleCloudSync();">
+                        <option value="0">जानेवारी</option>
+                        <option value="1">फेब्रुवारी</option>
+                        <option value="2">मार्च</option>
+                        <option value="3">एप्रिल</option>
+                        <option value="4">मे</option>
+                        <option value="5">जून</option>
+                        <option value="6">जुलै</option>
+                        <option value="7">ऑगस्ट</option>
+                        <option value="8">सप्टेंबर</option>
+                        <option value="9">ऑक्टोबर</option>
+                        <option value="10" selected>नोव्हेंबर</option>
+                        <option value="11">डिसेंबर</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>वर्ष निवडा:</label>
+                    <select id="yearSelect" onchange="saveSchoolIdentityOnly(); resetFreshMonthInputs(); loadMonthWorkspace(); scheduleCloudSync();">
+                        <option value="2025">२०२५</option>
+                        <option value="2026" selected>२०२६</option>
+                        <option value="2027">२०२७</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>धान्यादी माल प्राप्त दिनांक:</label>
+                    <input type="text" id="receivedDate" value="" placeholder="उदा. २१.१०.२६" oninput="updateReport(); scheduleCloudSync();">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>२. कार्य दिवस व उपस्थिती तपशील</h2>
+            <div class="stats-strip">
+                <div class="stat-box">
+                    <span>कार्य दिवस</span>
+                    <strong id="topWorkingDays">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span>अन्न शिजवलेले दिवस</span>
+                    <strong id="topCookedDays">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span>एकूण उपस्थिती</span>
+                    <strong id="topTotalPresent">0</strong>
+                </div>
+            </div>
+            <button type="button" class="btn-toggle-cal" id="toggleCalBtn" onclick="toggleCalendarSection()">
+                📅 स्थानिक सुट्टी किंवा दैनंदिन उपस्थिती बदलायची असल्यास येथे क्लिक करा ▼
+            </button>
+            <div id="calendarSectionWrapper">
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>३. मागील शिल्लक व प्राप्त माल (कि.ग्रॅ. मध्ये)</h2>
+            <div class="auto-stock-banner">
+                <span id="prevMonthStatusText">ℹ️ केंद्र व शाळेचे नाव टाकल्यास मागील महिन्याची शिल्लक Firebase मधून आपोआप येईल. प्राप्त माल रकाना रिकामा ठेवला आहे.</span>
+                <button type="button" class="btn-fetch-prev" onclick="fetchPrevMonthClosingFromFirebase(true)">🔄 मागील शिल्लक आणा</button>
+            </div>
+            <div class="stock-grid" id="stockInputGrid"></div>
+        </div>
+
+        <div class="card print-card">
+            <h2>४. प्रपत्र 'ब' प्रिव्ह्यू (डावीकडे-उजवीकडे सरकवून पहा)</h2>
+            <div class="preview-scroll-box">
+                <div id="report-preview-wrapper">
+                    <div class="prapatra-title" id="repMainTitle">प्रधानमंत्री पोषण शक्ती निर्माण योजना १ ते ५ प्रपत्र ब</div>
+                    
+                    <div class="school-meta">
+                        <div>शाळा: <span id="repSchoolName">_________________________</span></div>
+                        <div>तालुका: <span id="repTaluka">राधानगरी</span> &nbsp;&nbsp;&nbsp; जिल्हा: <span id="repDistrict">कोल्हापूर</span></div>
+                    </div>
+
+                    <table class="official-table">
+                        <tr>
+                            <td colspan="2"><strong id="repPatLabel">इ. १ ली ते ५ वी चा पट:</strong> <span id="repPat">0</span></td>
+                            <td colspan="2"><strong>महिन्यातील एकूण उपस्थित विद्यार्थी:</strong> <span id="repTotalPresent">0</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>महिना:</strong> <span id="repMonth">-</span></td>
+                            <td><strong>वर्ष:</strong> <span id="repYear">-</span></td>
+                            <td colspan="2"><strong>एकूण कार्य दिवस:</strong> <span id="repWorkingDays">0</span></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><strong>तांदूळ, धान्यादी माल प्राप्त दिनांक:</strong> <span id="repRecDate">-</span></td>
+                            <td colspan="2"><strong>अन्न शिजवून दिलेले दिवस:</strong> <span id="repCookedDays">0</span></td>
+                        </tr>
+                    </table>
+
+                    <table class="official-table">
+                        <thead>
+                            <tr>
+                                <th>अ.क्र</th>
+                                <th>वस्तूचे नाव</th>
+                                <th>मागील शिल्लक वस्तू (कि.ग्रॅ.)</th>
+                                <th>चालू महिना प्राप्त वस्तू (कि.ग्रॅ.)</th>
+                                <th>एकूण वस्तू (कि.ग्रॅ.)</th>
+                                <th>शिजवण्यासाठी वापरलेल्या वस्तू (कि.ग्रॅ.)</th>
+                                <th>शिल्लक वस्तू (कि.ग्रॅ.)</th>
+                                <th>शेरा</th>
+                            </tr>
+                            <tr style="background:#f1f5f9; font-size:0.8rem;">
+                                <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th>
+                            </tr>
+                        </thead>
+                        <tbody id="repMainBody"></tbody>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td class="text-left">या महिन्यातील ताटांची संख्या</td>
+                                <td colspan="4" class="num-right"><strong id="repPlates">0</strong></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td class="text-left">इंधन व भाजीपाल्यासाठी खर्च केलेले अनुदान</td>
+                                <td colspan="4"></td>
+                                <td class="text-left">दर</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td class="text-left">स्वयंपाकी तथा मदतनीस संख्या</td>
+                                <td colspan="4"></td>
+                                <td class="text-left">दर</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td class="text-left">स्वयंपाकी तथा मदतनीस मानधन रुपये</td>
+                                <td colspan="4"></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="cert-line">
+                        प्रमाणित करण्यात येते की, वर नमूद केलेली माहिती नोंदवही वरून घेतली असून ती तपासली आहे व बरोबर आहे.
+                    </div>
+
+                    <div class="sign-area">
+                        <div>दिनांक: _______________</div>
+                        <div>मुख्याध्यापक सही व शिक्का</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Payment / Coupon / Direct PDF Download Section -->
+        <div class="bottom-download-box">
+            <div class="bottom-info" id="bottomInfoText">फक्त 17 रुपये मध्ये PDF डाउनलोड करा</div>
+            <button type="button" class="btn-pay-green" id="bottomActionBtn" onclick="handleBottomButtonClick()">Pay Now</button>
+
+            <div id="schoolCouponWrapper">
+                <button type="button" class="coupon-toggle-link" onclick="toggleCouponBox('schoolCouponRow')">🎟️ कूपन कोड आहे का? येथे क्लिक करा</button>
+                <div class="coupon-input-row" id="schoolCouponRow">
+                    <input type="text" id="schoolCouponInput" placeholder="कूपन कोड टाका">
+                    <button type="button" class="btn-apply-coupon" onclick="applyCoupon('school')">Apply</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== KENDRA AGGREGATION SECTION (8 REPORTS) ==================== -->
+    <div id="kendraViewSection" style="display:none;">
+        <div class="card" id="kendraSetupCard">
+            <h2>
+                <span>🏢 केंद्र एकत्रीकरण (८ एकत्रित PDF अहवाल)</span>
+                <span class="cloud-badge" id="kendraLiveStatus">Firebase क्लाउड संकलन</span>
+            </h2>
+            <p style="margin:0 0 12px 0; font-size:0.88rem; color:#475569;">
+                केंद्रातील सर्व शाळांनी आपापल्या मोबाईलवरून माहिती भरल्यानंतर येथे केंद्राचे नाव व महिना निवडून ८ ही अहवाल आपोआप तयार होतील.
+            </p>
+            <div class="grid-form">
+                <div class="form-group">
+                    <label>केंद्राचे नाव:</label>
+                    <input type="text" id="kendraSearchName" placeholder="उदा. कोते">
+                </div>
+                <div class="form-group">
+                    <label>महिना:</label>
+                    <select id="kendraMonthSelect">
+                        <option value="0">जानेवारी</option>
+                        <option value="1">फेब्रुवारी</option>
+                        <option value="2">मार्च</option>
+                        <option value="3">एप्रिल</option>
+                        <option value="4">मे</option>
+                        <option value="5">जून</option>
+                        <option value="6">जुलै</option>
+                        <option value="7">ऑगस्ट</option>
+                        <option value="8">सप्टेंबर</option>
+                        <option value="9">ऑक्टोबर</option>
+                        <option value="10" selected>नोव्हेंबर</option>
+                        <option value="11">डिसेंबर</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>वर्ष:</label>
+                    <select id="kendraYearSelect">
+                        <option value="2025">२०२५</option>
+                        <option value="2026" selected>२०२६</option>
+                        <option value="2027">२०२७</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>विभाग / पंचायत समिती नाव (अहवाल शीर्षकासाठी):</label>
+                    <input type="text" id="kendraDeptHeader" value="पंचायत समिती राधानगरी शिक्षण विभाग">
+                </div>
+            </div>
+            <div class="kendra-controls-row">
+                <button type="button" class="btn-kendra-fetch" onclick="fetchKendraLiveData()">🔄 केंद्राचा डेटा आणा व ८ अहवाल तयार करा</button>
+                <button type="button" class="btn-kendra-print-all" id="printAll8Btn" style="display:none;" onclick="downloadKendraReportPDF('ALL')">📥 सर्व ८ अहवाल एकत्र PDF डाउनलोड करा</button>
+            </div>
+
+            <!-- Kendra Payment / Coupon Unlock Box (₹25 ready + FREE100 coupon) -->
+            <div class="kendra-pay-box" id="kendraPayBox" style="display:none;">
+                <div style="font-weight:700; color:#0f766e; font-size:1rem; margin-bottom:8px;" id="kendraPayStatusText">
+                    केंद्राचे सर्व ८ अहवाल PDF डाउनलोड करण्यासाठी फक्त 25 रुपये शुल्क आहे
+                </div>
+                <div id="kendraPayActions">
+                    <button type="button" class="btn-pay-green" style="padding:11px 28px; font-size:1rem;" onclick="handleKendraPayClick()">Pay Now (₹25)</button>
+                    <div style="margin-top:8px;">
+                        <button type="button" class="coupon-toggle-link" onclick="toggleCouponBox('kendraCouponRow')">🎟️ कूपन कोड आहे का? येथे क्लिक करा</button>
+                        <div class="coupon-input-row" id="kendraCouponRow">
+                            <input type="text" id="kendraCouponInput" placeholder="कूपन कोड टाका">
+                            <button type="button" class="btn-apply-coupon" onclick="applyCoupon('kendra')">Apply</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="kendraSchoolSummaryBox" style="margin-top:14px; display:none;">
+                <div style="font-weight:700; font-size:0.9rem; color:#0f766e;" id="kendraFoundCount"></div>
+                <div class="school-chip-list" id="kendraSchoolChips"></div>
+            </div>
+        </div>
+
+        <div id="kendraReportsContainer"></div>
+    </div>
+</div>
+
+<!-- Firebase Realtime Database SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+<!-- Direct PDF Generation Libraries (html2canvas + jsPDF) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 <script>
-    const RAZORPAY_PAYMENT_LINK = "https://rzp.io/rzp/TqvqNynz";
+    const firebaseConfig = {
+        apiKey: "AIzaSyDNvh0Bcl-1DqfNF1OPYUE_p_uNLsIXu64",
+        authDomain: "poshan-ahar-upyogita.firebaseapp.com",
+        databaseURL: "https://poshan-ahar-upyogita-default-rtdb.firebaseio.com",
+        projectId: "poshan-ahar-upyogita",
+        storageBucket: "poshan-ahar-upyogita.firebasestorage.app",
+        messagingSenderId: "1025419243995",
+        appId: "1:1025419243995:web:b376d9add6495e78dbb7fe"
+    };
+
+    let rtdb = null;
+    try {
+        if (typeof firebase !== "undefined") {
+            firebase.initializeApp(firebaseConfig);
+            rtdb = firebase.database();
+        }
+    } catch (err) {
+        console.error("Firebase Realtime DB init error:", err);
+    }
+
+    const RAZORPAY_PAYMENT_LINK_SCHOOL = "https://rzp.io/rzp/TqvqNynz";
+    const RAZORPAY_PAYMENT_LINK_KENDRA = ""; // ₹25 Razorpay link येईल तेव्हा येथे टाकता येईल
+    const VALID_COUPON_CODE = "FREE100";
+
+    const PROFILE_STORAGE_KEY = "pm_poshan_school_profile_v14";
     const PAID_UNLOCK_KEY = "pm_poshan_paid_unlocked";
+    const KENDRA_UNLOCK_KEY = "pm_poshan_kendra_unlocked";
 
     const ITEMS = [
         "तांदूळ", "मूगडाळ", "तूरडाळ", "मसूरडाळ", "मटकी", "वाटाणा",
         "चवळी", "हिरवा मूग", "हरभरा", "जिरे", "मोहरी", "हळद",
         "गरम मसाला", "कांदा लसूण तिखट", "मिरची पावडर", "तेल", "मीठ", "सोयाबीन वडी"
     ];
+
+    const KENDRA_EXP_ITEMS = [
+        "तांदूळ", "मूगडाळ", "तूरडाळ", "मसूरडाळ", "मटकी", "हिरवा मूग", "चवळी", "हरभरा", "वाटाणा",
+        "गरम मसाला", "जिरे", "मोहरी", "हळद", "कांदा लसूण तिखट", "तेल", "मीठ", "सोयाबीन वडी", "मिरची पावडर"
+    ];
+
+    const KENDRA_REC_ITEMS = [
+        "तांदूळ", "मूगडाळ", "तूरडाळ", "मसूरडाळ", "मटकी", "हिरवा मूग", "चवळी", "हरभरा", "वाटाणा",
+        "गरम मसाला", "जिरे", "मोहरी", "हळद", "कांदा लसूण तिखट", "तेल", "मीठ", "सोयाबीन वडी"
+    ];
+
+    const KENDRA_SHORT_LABELS = {
+        "तांदूळ": "तांदूळ",
+        "मूगडाळ": "मूगडाळ",
+        "तूरडाळ": "तूरडाळ",
+        "मसूरडाळ": "मसूरडाळ",
+        "मटकी": "मटकी",
+        "हिरवा मूग": "मुग",
+        "चवळी": "चवळी",
+        "हरभरा": "हरभरा",
+        "वाटाणा": "वाटाणा",
+        "गरम मसाला": "गरम मसाला",
+        "जिरे": "जिरे",
+        "मोहरी": "मोहरी",
+        "हळद": "हळद",
+        "कांदा लसूण तिखट": "तिखट",
+        "तेल": "तेल",
+        "मीठ": "मीठ",
+        "सोयाबीन वडी": "सोयावडी",
+        "मिरची पावडर": "मिरची पावडर"
+    };
 
     const RECIPES_BY_GROUP = {
         "1_5": {
@@ -908,103 +1282,145 @@
 
     const DAY_NAMES_MR = ["रविवार", "सोमवार", "मंगळवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"];
 
-    const STORAGE_KEY = "pm_poshan_v3";
     let currentGroup = "1_5";
+    let activeMainView = "1_5";
     let isCalendarOpen = false;
     let isPaidUnlocked = false;
+    let isKendraUnlocked = false;
+    let cloudSyncTimer = null;
+    let prevLookupTimer = null;
+    let currentKendraRecords = [];
 
-    let appStore = {
-        profile: {
-            schoolName: "",
-            taluka: "राधानगरी",
-            district: "कोल्हापूर",
-            pat_1_5: 50,
-            pat_6_8: 40,
-            activeGroup: "1_5",
-            activeMonth: 10,
-            activeYear: 2026
-        },
-        months: {}
+    let schoolProfile = {
+        kendraName: "",
+        schoolName: "",
+        taluka: "राधानगरी",
+        district: "कोल्हापूर",
+        pat_1_5: 50,
+        pat_6_8: 40,
+        activeGroup: "1_5",
+        activeMonth: 10,
+        activeYear: 2026
     };
 
     let calendarDays = [];
 
-    function loadStore() {
+    function toMicro(val) {
+        return Math.round((parseFloat(val) || 0) * 1000000);
+    }
+
+    function fromMicro(microVal) {
+        return microVal / 1000000;
+    }
+
+    function fmtClean(num) {
+        const rounded = Math.round(num * 100000) / 100000;
+        return Object.is(rounded, -0) ? "0" : String(rounded);
+    }
+
+    function sanitizeFirebaseKey(str) {
+        return (str || "")
+            .trim()
+            .toLowerCase()
+            .replace(/[.#$\[\]/]/g, "_")
+            .replace(/\s+/g, "_");
+    }
+
+    function loadSchoolIdentity() {
         try {
-            const raw = localStorage.getItem(STORAGE_KEY);
+            const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
             if (raw) {
                 const parsed = JSON.parse(raw);
-                if (parsed.profile) appStore.profile = { ...appStore.profile, ...parsed.profile };
-                if (parsed.months) appStore.months = parsed.months;
+                schoolProfile = { ...schoolProfile, ...parsed };
             }
         } catch (e) {
-            console.error("Storage load error", e);
+            console.error("Profile load error", e);
         }
 
-        currentGroup = appStore.profile.activeGroup || "1_5";
-        document.getElementById("schoolName").value = appStore.profile.schoolName || "";
-        document.getElementById("talukaName").value = appStore.profile.taluka || "राधानगरी";
-        document.getElementById("districtName").value = appStore.profile.district || "कोल्हापूर";
-        if (appStore.profile.activeMonth !== undefined) {
-            document.getElementById("monthSelect").value = appStore.profile.activeMonth;
+        currentGroup = schoolProfile.activeGroup || "1_5";
+        activeMainView = currentGroup;
+        document.getElementById("kendraName").value = schoolProfile.kendraName || "";
+        document.getElementById("kendraSearchName").value = schoolProfile.kendraName || "";
+        document.getElementById("schoolName").value = schoolProfile.schoolName || "";
+        document.getElementById("talukaName").value = schoolProfile.taluka || "राधानगरी";
+        document.getElementById("districtName").value = schoolProfile.district || "कोल्हापूर";
+        if (schoolProfile.activeMonth !== undefined) {
+            document.getElementById("monthSelect").value = schoolProfile.activeMonth;
+            document.getElementById("kendraMonthSelect").value = schoolProfile.activeMonth;
         }
-        if (appStore.profile.activeYear !== undefined) {
-            document.getElementById("yearSelect").value = appStore.profile.activeYear;
+        if (schoolProfile.activeYear !== undefined) {
+            document.getElementById("yearSelect").value = schoolProfile.activeYear;
+            document.getElementById("kendraYearSelect").value = schoolProfile.activeYear;
         }
         syncGroupUI();
         syncPatFieldToUI();
     }
 
+    function saveSchoolIdentityOnly() {
+        schoolProfile.kendraName = document.getElementById("kendraName").value;
+        schoolProfile.schoolName = document.getElementById("schoolName").value;
+        schoolProfile.taluka = document.getElementById("talukaName").value;
+        schoolProfile.district = document.getElementById("districtName").value;
+        const patKey = currentGroup === "1_5" ? "pat_1_5" : "pat_6_8";
+        schoolProfile[patKey] = parseInt(document.getElementById("totalPat").value) || 0;
+        schoolProfile.activeGroup = currentGroup;
+        schoolProfile.activeMonth = parseInt(document.getElementById("monthSelect").value);
+        schoolProfile.activeYear = parseInt(document.getElementById("yearSelect").value);
+        try {
+            localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(schoolProfile));
+        } catch (e) {}
+    }
+
     function syncGroupUI() {
-        document.getElementById("tab_1_5").classList.toggle("active", currentGroup === "1_5");
-        document.getElementById("tab_6_8").classList.toggle("active", currentGroup === "6_8");
-        if (currentGroup === "1_5") {
-            document.getElementById("patInputLabel").innerText = "इ. १ ली ते ५ वी एकूण पट:";
-            document.getElementById("repMainTitle").innerText = "प्रधानमंत्री पोषण शक्ती निर्माण योजना १ ते ५ प्रपत्र ब";
-            document.getElementById("repPatLabel").innerText = "इ. १ ली ते ५ वी चा पट:";
+        document.getElementById("tab_1_5").classList.toggle("active", activeMainView === "1_5");
+        document.getElementById("tab_6_8").classList.toggle("active", activeMainView === "6_8");
+        document.getElementById("tab_kendra").classList.toggle("active", activeMainView === "kendra");
+
+        if (activeMainView === "kendra") {
+            document.getElementById("schoolViewSection").style.display = "none";
+            document.getElementById("kendraViewSection").style.display = "block";
+            const kName = document.getElementById("kendraName").value.trim();
+            if (kName && !document.getElementById("kendraSearchName").value.trim()) {
+                document.getElementById("kendraSearchName").value = kName;
+            }
+            const taluka = document.getElementById("talukaName").value.trim() || "राधानगरी";
+            document.getElementById("kendraDeptHeader").value = `पंचायत समिती ${taluka} शिक्षण विभाग`;
         } else {
-            document.getElementById("patInputLabel").innerText = "इ. ६ वी ते ८ वी एकूण पट:";
-            document.getElementById("repMainTitle").innerText = "प्रधानमंत्री पोषण शक्ती निर्माण योजना ६ ते ८ प्रपत्र ब";
-            document.getElementById("repPatLabel").innerText = "इ. ६ वी ते ८ वी चा पट:";
+            document.getElementById("schoolViewSection").style.display = "block";
+            document.getElementById("kendraViewSection").style.display = "none";
+
+            if (currentGroup === "1_5") {
+                document.getElementById("patInputLabel").innerText = "इ. १ ली ते ५ वी एकूण पट:";
+                document.getElementById("repMainTitle").innerText = "प्रधानमंत्री पोषण शक्ती निर्माण योजना १ ते ५ प्रपत्र ब";
+                document.getElementById("repPatLabel").innerText = "इ. १ ली ते ५ वी चा पट:";
+            } else {
+                document.getElementById("patInputLabel").innerText = "इ. ६ वी ते ८ वी एकूण पट:";
+                document.getElementById("repMainTitle").innerText = "प्रधानमंत्री पोषण शक्ती निर्माण योजना ६ ते ८ प्रपत्र ब";
+                document.getElementById("repPatLabel").innerText = "इ. ६ वी ते ८ वी चा पट:";
+            }
         }
     }
 
     function syncPatFieldToUI() {
         const patKey = currentGroup === "1_5" ? "pat_1_5" : "pat_6_8";
-        document.getElementById("totalPat").value = appStore.profile[patKey] !== undefined ? appStore.profile[patKey] : 50;
+        document.getElementById("totalPat").value = schoolProfile[patKey] !== undefined ? schoolProfile[patKey] : 50;
     }
 
-    function persistStore() {
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(appStore));
-            document.getElementById("saveStatus").innerText = "✓ सर्व माहिती सेव्ह झाली";
-        } catch (e) {
-            console.error("Storage save error", e);
+    function switchMainTab(tab) {
+        activeMainView = tab;
+        if (tab === "1_5" || tab === "6_8") {
+            currentGroup = tab;
+            syncGroupUI();
+            syncPatFieldToUI();
+            saveSchoolIdentityOnly();
+            resetFreshMonthInputs();
+            loadMonthWorkspace();
+        } else {
+            syncGroupUI();
+            if (document.getElementById("kendraSearchName").value.trim()) {
+                fetchKendraLiveData();
+            }
         }
-    }
-
-    function saveSchoolProfile() {
-        appStore.profile.schoolName = document.getElementById("schoolName").value;
-        appStore.profile.taluka = document.getElementById("talukaName").value;
-        appStore.profile.district = document.getElementById("districtName").value;
-        const patKey = currentGroup === "1_5" ? "pat_1_5" : "pat_6_8";
-        appStore.profile[patKey] = parseInt(document.getElementById("totalPat").value) || 0;
-        persistStore();
-    }
-
-    function saveActiveSelection() {
-        appStore.profile.activeGroup = currentGroup;
-        appStore.profile.activeMonth = parseInt(document.getElementById("monthSelect").value);
-        appStore.profile.activeYear = parseInt(document.getElementById("yearSelect").value);
-        persistStore();
-    }
-
-    function switchClassGroup(group) {
-        currentGroup = group;
-        syncGroupUI();
-        syncPatFieldToUI();
-        saveActiveSelection();
-        loadMonthWorkspace();
     }
 
     function toggleCalendarSection() {
@@ -1017,20 +1433,6 @@
             : "📅 स्थानिक सुट्टी किंवा दैनंदिन उपस्थिती बदलायची असल्यास येथे क्लिक करा ▼";
     }
 
-    function getMonthKey(group, year, month) {
-        return `${group}_${year}_${month}`;
-    }
-
-    function getPrevMonthKey(group, year, month) {
-        let prevM = month - 1;
-        let prevY = year;
-        if (prevM < 0) {
-            prevM = 11;
-            prevY = year - 1;
-        }
-        return { key: `${group}_${prevY}_${prevM}`, label: `${MONTH_NAMES_MR[prevM]} ${prevY}` };
-    }
-
     function initStockInputs() {
         const grid = document.getElementById("stockInputGrid");
         grid.innerHTML = "";
@@ -1041,16 +1443,29 @@
                     <div class="stock-inputs-row">
                         <div>
                             <label>मागील शिल्लक (कि.ग्रॅ.)</label>
-                            <input type="number" step="0.001" min="0" inputmode="decimal" id="open_${idx}" placeholder="0.000" oninput="updateReport()">
+                            <input type="number" step="0.001" inputmode="decimal" id="open_${idx}" value="" placeholder="0.000" oninput="updateReport(); scheduleCloudSync();">
                         </div>
                         <div>
                             <label>प्राप्त माल (कि.ग्रॅ.)</label>
-                            <input type="number" step="0.001" min="0" inputmode="decimal" id="rec_${idx}" placeholder="0.000" oninput="updateReport()">
+                            <input type="number" step="0.001" min="0" inputmode="decimal" id="rec_${idx}" value="" placeholder="0.000" oninput="updateReport(); scheduleCloudSync();">
                         </div>
                     </div>
-                    <input type="text" class="stock-remark-input" id="rem_${idx}" placeholder="शेरा (ऐच्छिक)" oninput="updateReport()">
+                    <input type="text" class="stock-remark-input" id="rem_${idx}" value="" placeholder="शेरा (ऐच्छिक)" oninput="updateReport()">
                 </div>
             `;
+        });
+    }
+
+    // Explicitly clears "धान्यादी माल प्राप्त दिनांक" and all "प्राप्त माल" inputs on fresh open or month change
+    function resetFreshMonthInputs() {
+        document.getElementById("receivedDate").value = "";
+        ITEMS.forEach((_, idx) => {
+            const openEl = document.getElementById(`open_${idx}`);
+            const recEl = document.getElementById(`rec_${idx}`);
+            const remEl = document.getElementById(`rem_${idx}`);
+            if (openEl) openEl.value = "";
+            if (recEl) recEl.value = "";
+            if (remEl) remEl.value = "";
         });
     }
 
@@ -1064,11 +1479,6 @@
         const year = parseInt(document.getElementById("yearSelect").value);
         const month = parseInt(document.getElementById("monthSelect").value);
         const pat = parseInt(document.getElementById("totalPat").value) || 0;
-        const mKey = getMonthKey(currentGroup, year, month);
-        const prevInfo = getPrevMonthKey(currentGroup, year, month);
-
-        const savedMonth = appStore.months[mKey];
-        const prevMonthData = appStore.months[prevInfo.key];
 
         const firstDayOfMonth = new Date(year, month, 1).getDay();
         const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -1091,57 +1501,82 @@
                 if (isPublicHoliday(year, month, d)) isHoliday = true;
             }
 
-            let finalHoliday = isHoliday;
-            let finalAtt = isHoliday ? 0 : pat;
-
-            if (savedMonth && savedMonth.days && savedMonth.days[d - 1]) {
-                finalHoliday = savedMonth.days[d - 1].isHoliday;
-                finalAtt = savedMonth.days[d - 1].attendance;
-            }
-
             calendarDays.push({
                 day: d,
                 dow: dow,
                 menuCode: menuCode,
-                isHoliday: finalHoliday,
-                attendance: finalAtt
+                isHoliday: isHoliday,
+                attendance: isHoliday ? 0 : pat
             });
         }
 
-        document.getElementById("receivedDate").value = (savedMonth && savedMonth.receivedDate) ? savedMonth.receivedDate : "";
-
-        const statusEl = document.getElementById("prevMonthStatusText");
-        if (prevMonthData && prevMonthData.closingStock) {
-            statusEl.innerHTML = `✅ <strong>${prevInfo.label}</strong> ची शिल्लक आपोआप भरली आहे (गरज असल्यास बदल करता येईल).`;
-        } else {
-            statusEl.innerHTML = `ℹ️ <strong>${prevInfo.label}</strong> चा रेकॉर्ड उपलब्ध नाही. पहिल्यांदा मागील शिल्लक स्वतः टाइप करा.`;
-        }
-
-        ITEMS.forEach((item, idx) => {
-            let openVal = "";
-            let recVal = "";
-            let remVal = "";
-
-            if (savedMonth && savedMonth.openStock && savedMonth.openStock[idx] !== undefined && savedMonth.openStock[idx] !== "") {
-                openVal = savedMonth.openStock[idx];
-            } else if (prevMonthData && prevMonthData.closingStock && prevMonthData.closingStock[idx] !== undefined) {
-                openVal = Math.max(0, prevMonthData.closingStock[idx]).toFixed(3);
-            }
-
-            if (savedMonth && savedMonth.recStock && savedMonth.recStock[idx] !== undefined) {
-                recVal = savedMonth.recStock[idx];
-            }
-            if (savedMonth && savedMonth.remarks && savedMonth.remarks[idx] !== undefined) {
-                remVal = savedMonth.remarks[idx];
-            }
-
-            document.getElementById(`open_${idx}`).value = openVal;
-            document.getElementById(`rec_${idx}`).value = recVal;
-            document.getElementById(`rem_${idx}`).value = remVal;
-        });
-
         renderCalendarGrid(firstDayOfMonth);
         updateReport();
+        fetchPrevMonthClosingFromFirebase(false);
+    }
+
+    function schedulePrevMonthLookup() {
+        if (prevLookupTimer) clearTimeout(prevLookupTimer);
+        prevLookupTimer = setTimeout(() => {
+            fetchPrevMonthClosingFromFirebase(false);
+        }, 900);
+    }
+
+    // Fetch previous month's closing balance from Firebase Realtime Database
+    async function fetchPrevMonthClosingFromFirebase(isManualClick) {
+        const statusEl = document.getElementById("prevMonthStatusText");
+        if (!rtdb) {
+            statusEl.innerHTML = "ℹ️ Firebase जोडणी उपलब्ध नाही. मागील शिल्लक स्वतः भरा (प्राप्त माल रिकामा ठेवला आहे).";
+            return;
+        }
+
+        const kName = document.getElementById("kendraName").value.trim();
+        const sName = document.getElementById("schoolName").value.trim();
+        const year = parseInt(document.getElementById("yearSelect").value);
+        const month = parseInt(document.getElementById("monthSelect").value);
+
+        let prevM = month - 1;
+        let prevY = year;
+        if (prevM < 0) {
+            prevM = 11;
+            prevY = year - 1;
+        }
+        const prevLabel = `${MONTH_NAMES_MR[prevM]} ${prevY}`;
+
+        if (!kName || !sName) {
+            statusEl.innerHTML = `ℹ️ <strong>${prevLabel}</strong> ची शिल्लक आणण्यासाठी वर केंद्र व शाळेचे नाव टाका. (प्राप्त माल रकाना रिकामा ठेवला आहे).`;
+            return;
+        }
+
+        const kKey = sanitizeFirebaseKey(kName);
+        const sKey = sanitizeFirebaseKey(sName);
+        const path = `poshan_kendra/${kKey}/${prevY}_${prevM}/${currentGroup}_${sKey}`;
+
+        statusEl.innerHTML = `⏳ <strong>${prevLabel}</strong> ची शिल्लक Firebase मधून तपासत आहे...`;
+
+        try {
+            const snap = await rtdb.ref(path).once("value");
+            const prevData = snap.val();
+
+            if (prevData && prevData.closing) {
+                ITEMS.forEach((itemName, idx) => {
+                    const val = prevData.closing[itemName];
+                    if (val !== undefined && val !== null) {
+                        document.getElementById(`open_${idx}`).value = Number(val).toFixed(3);
+                    }
+                });
+                updateReport();
+                statusEl.innerHTML = `✅ <strong>${prevLabel}</strong> ची शिल्लक Firebase मधून आपोआप भरली आहे. <strong>प्राप्त माल</strong> व <strong>प्राप्त दिनांक</strong> नवीन भरा.`;
+            } else {
+                statusEl.innerHTML = `ℹ️ Firebase वर <strong>${prevLabel}</strong> चा मागील रेकॉर्ड नाही. मागील शिल्लक व प्राप्त माल स्वतः टाइप करा.`;
+                if (isManualClick) {
+                    alert(`${prevLabel} चा डेटा Firebase वर सापडला नाही.`);
+                }
+            }
+        } catch (err) {
+            console.error("Prev month Firebase fetch error:", err);
+            statusEl.innerHTML = `⚠️ मागील शिल्लक आणताना अडचण आली (इंटरनेट तपासा).`;
+        }
     }
 
     function renderCalendarGrid(firstDayOffset) {
@@ -1186,6 +1621,7 @@
         const month = parseInt(document.getElementById("monthSelect").value);
         renderCalendarGrid(new Date(year, month, 1).getDay());
         updateReport();
+        scheduleCloudSync();
     }
 
     function toggleHoliday(index) {
@@ -1198,6 +1634,7 @@
         const month = parseInt(document.getElementById("monthSelect").value);
         renderCalendarGrid(new Date(year, month, 1).getDay());
         updateReport();
+        scheduleCloudSync();
     }
 
     function onAttendanceChange(index, val) {
@@ -1205,6 +1642,7 @@
         if (num < 0) num = 0;
         calendarDays[index].attendance = num;
         updateReport();
+        scheduleCloudSync();
     }
 
     function onPatChange() {
@@ -1218,14 +1656,15 @@
         updateReport();
     }
 
-    function updateReport() {
-        const schoolName = document.getElementById("schoolName").value || "_________________________";
-        const talukaName = document.getElementById("talukaName").value || "__________";
-        const districtName = document.getElementById("districtName").value || "__________";
+    function computeCurrentReportObject() {
+        const kendraName = document.getElementById("kendraName").value.trim();
+        const schoolName = document.getElementById("schoolName").value.trim();
+        const talukaName = document.getElementById("talukaName").value.trim();
+        const districtName = document.getElementById("districtName").value.trim();
         const pat = parseInt(document.getElementById("totalPat").value) || 0;
         const monthIdx = parseInt(document.getElementById("monthSelect").value);
         const year = parseInt(document.getElementById("yearSelect").value);
-        const recDate = document.getElementById("receivedDate").value || "-";
+        const recDate = document.getElementById("receivedDate").value.trim();
         const activeRecipes = RECIPES_BY_GROUP[currentGroup];
 
         let workingDays = 0;
@@ -1246,130 +1685,812 @@
             }
         });
 
-        document.getElementById("topWorkingDays").innerText = workingDays;
-        document.getElementById("topCookedDays").innerText = cookedDays;
-        document.getElementById("topTotalPresent").innerText = totalPresent;
-
-        document.getElementById("repSchoolName").innerText = schoolName;
-        document.getElementById("repTaluka").innerText = talukaName;
-        document.getElementById("repDistrict").innerText = districtName;
-        document.getElementById("repPat").innerText = pat;
-        document.getElementById("repMonth").innerText = MONTH_NAMES_MR[monthIdx];
-        document.getElementById("repYear").innerText = year;
-        document.getElementById("repWorkingDays").innerText = workingDays;
-        document.getElementById("repCookedDays").innerText = cookedDays;
-        document.getElementById("repTotalPresent").innerText = totalPresent;
-        document.getElementById("repPlates").innerText = totalPresent;
-        document.getElementById("repRecDate").innerText = recDate;
-
-        const repTbody = document.getElementById("repMainBody");
-        repTbody.innerHTML = "";
-
-        let openStockArr = [];
-        let recStockArr = [];
+        let openMap = {};
+        let recMap = {};
+        let totalMap = {};
+        let consumedMap = {};
+        let closingMap = {};
         let remArr = [];
-        let closingStockArr = [];
 
         ITEMS.forEach((itemName, idx) => {
             const rawOpen = document.getElementById(`open_${idx}`)?.value ?? "";
             const rawRec = document.getElementById(`rec_${idx}`)?.value ?? "";
             const remark = document.getElementById(`rem_${idx}`)?.value ?? "";
 
-            const openStock = parseFloat(rawOpen) || 0;
-            const recStock = parseFloat(rawRec) || 0;
+            const openMicro = toMicro(rawOpen);
+            const recMicro = toMicro(rawRec);
+            const totalMicro = openMicro + recMicro;
 
-            const totalStock = openStock + recStock;
-            let consumed = 0;
+            let consumedMicro = 0;
             for (const [mCode, totalStudentsForMenu] of Object.entries(menuAttendanceSum)) {
                 const perStudentRate = activeRecipes[mCode].q[itemName] || 0;
-                consumed += totalStudentsForMenu * perStudentRate;
+                consumedMicro += Math.round(totalStudentsForMenu * perStudentRate * 1000000);
             }
 
-            const closingStock = totalStock - consumed;
-            const isNegative = closingStock < -0.00001;
+            const closingMicro = totalMicro - consumedMicro;
 
-            openStockArr.push(rawOpen);
-            recStockArr.push(rawRec);
+            openMap[itemName] = fromMicro(openMicro);
+            recMap[itemName] = fromMicro(recMicro);
+            totalMap[itemName] = fromMicro(totalMicro);
+            consumedMap[itemName] = fromMicro(consumedMicro);
+            closingMap[itemName] = fromMicro(closingMicro);
             remArr.push(remark);
-            closingStockArr.push(Number(closingStock.toFixed(3)));
+        });
+
+        return {
+            kendraName,
+            kendraKey: sanitizeFirebaseKey(kendraName),
+            schoolName,
+            schoolKey: sanitizeFirebaseKey(schoolName),
+            talukaName,
+            districtName,
+            group: currentGroup,
+            month: monthIdx,
+            year: year,
+            pat: pat,
+            workingDays: workingDays,
+            cookedDays: cookedDays,
+            totalPresent: totalPresent,
+            receivedDate: recDate,
+            open: openMap,
+            received: recMap,
+            total: totalMap,
+            consumed: consumedMap,
+            closing: closingMap,
+            remArr
+        };
+    }
+
+    function updateReport() {
+        const data = computeCurrentReportObject();
+
+        document.getElementById("topWorkingDays").innerText = data.workingDays;
+        document.getElementById("topCookedDays").innerText = data.cookedDays;
+        document.getElementById("topTotalPresent").innerText = data.totalPresent;
+
+        document.getElementById("repSchoolName").innerText = data.schoolName || "_________________________";
+        document.getElementById("repTaluka").innerText = data.talukaName || "__________";
+        document.getElementById("repDistrict").innerText = data.districtName || "__________";
+        document.getElementById("repPat").innerText = data.pat;
+        document.getElementById("repMonth").innerText = MONTH_NAMES_MR[data.month];
+        document.getElementById("repYear").innerText = data.year;
+        document.getElementById("repWorkingDays").innerText = data.workingDays;
+        document.getElementById("repCookedDays").innerText = data.cookedDays;
+        document.getElementById("repTotalPresent").innerText = data.totalPresent;
+        document.getElementById("repPlates").innerText = data.totalPresent;
+        document.getElementById("repRecDate").innerText = data.receivedDate || "-";
+
+        const repTbody = document.getElementById("repMainBody");
+        repTbody.innerHTML = "";
+
+        ITEMS.forEach((itemName, idx) => {
+            const openVal = data.open[itemName];
+            const recVal = data.received[itemName];
+            const totalVal = data.total[itemName];
+            const consumedVal = data.consumed[itemName];
+            const closingVal = data.closing[itemName];
+            const isNegative = closingVal < -0.00001;
 
             repTbody.innerHTML += `
                 <tr>
                     <td>${idx + 1}</td>
                     <td class="text-left">${itemName}</td>
-                    <td class="num-right">${openStock.toFixed(3)}</td>
-                    <td class="num-right">${recStock.toFixed(3)}</td>
-                    <td class="num-right">${totalStock.toFixed(3)}</td>
-                    <td class="num-right">${consumed.toFixed(3)}</td>
-                    <td class="num-right ${isNegative ? 'negative-stock' : ''}">${closingStock.toFixed(3)}</td>
-                    <td>${remark}</td>
+                    <td class="num-right">${openVal.toFixed(3)}</td>
+                    <td class="num-right">${recVal.toFixed(3)}</td>
+                    <td class="num-right">${totalVal.toFixed(3)}</td>
+                    <td class="num-right">${consumedVal.toFixed(3)}</td>
+                    <td class="num-right ${isNegative ? 'negative-stock' : ''}">${closingVal.toFixed(3)}</td>
+                    <td>${data.remArr[idx]}</td>
                 </tr>
             `;
         });
+    }
 
-        const mKey = getMonthKey(currentGroup, year, monthIdx);
-        appStore.months[mKey] = {
-            receivedDate: document.getElementById("receivedDate").value,
-            days: calendarDays.map(d => ({ isHoliday: d.isHoliday, attendance: d.attendance })),
-            openStock: openStockArr,
-            recStock: recStockArr,
-            remarks: remArr,
-            closingStock: closingStockArr
-        };
-        persistStore();
+    function scheduleCloudSync() {
+        if (!rtdb) return;
+        const kName = document.getElementById("kendraName").value.trim();
+        const sName = document.getElementById("schoolName").value.trim();
+        const badge = document.getElementById("cloudSyncStatus");
+
+        if (!kName || !sName) {
+            badge.innerText = "☁️ केंद्र व शाळेचे नाव टाका";
+            return;
+        }
+
+        badge.innerText = "⏳ Firebase वर सेव्ह होत आहे...";
+        if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = setTimeout(() => {
+            syncReportToRealtimeDB();
+        }, 1000);
+    }
+
+    async function syncReportToRealtimeDB() {
+        if (!rtdb) return;
+        const data = computeCurrentReportObject();
+        if (!data.kendraKey || !data.schoolKey) return;
+
+        const path = `poshan_kendra/${data.kendraKey}/${data.year}_${data.month}/${data.group}_${data.schoolKey}`;
+        const badge = document.getElementById("cloudSyncStatus");
+
+        try {
+            await rtdb.ref(path).set({
+                kendraName: data.kendraName,
+                kendraKey: data.kendraKey,
+                schoolName: data.schoolName,
+                schoolKey: data.schoolKey,
+                talukaName: data.talukaName,
+                group: data.group,
+                month: data.month,
+                year: data.year,
+                pat: data.pat,
+                workingDays: data.workingDays,
+                cookedDays: data.cookedDays,
+                totalPresent: data.totalPresent,
+                receivedDate: data.receivedDate,
+                open: data.open,
+                received: data.received,
+                total: data.total,
+                consumed: data.consumed,
+                closing: data.closing,
+                updatedAt: firebase.database.ServerValue.TIMESTAMP
+            });
+            badge.innerText = "☁️ Firebase वर सेव्ह झाले ✓";
+        } catch (err) {
+            console.error("Realtime DB sync error:", err);
+            badge.innerText = "⚠️ सिंक त्रुटी (इंटरनेट तपासा)";
+        }
+    }
+
+    // ==================== KENDRA 8-REPORTS GENERATOR ====================
+    async function fetchKendraLiveData() {
+        if (!rtdb) {
+            alert("Firebase Realtime Database कनेक्शन उपलब्ध नाही.");
+            return;
+        }
+        const kInput = document.getElementById("kendraSearchName").value.trim();
+        if (!kInput) {
+            alert("कृपया केंद्राचे नाव टाइप करा (उदा. कोते)");
+            return;
+        }
+        const kKey = sanitizeFirebaseKey(kInput);
+        const month = parseInt(document.getElementById("kendraMonthSelect").value);
+        const year = parseInt(document.getElementById("kendraYearSelect").value);
+        const statusEl = document.getElementById("kendraLiveStatus");
+
+        statusEl.innerText = "⏳ डेटा आणत आहे...";
+
+        try {
+            const path = `poshan_kendra/${kKey}/${year}_${month}`;
+            const snapshot = await rtdb.ref(path).once("value");
+            const valObj = snapshot.val();
+
+            currentKendraRecords = [];
+            if (valObj) {
+                Object.entries(valObj).forEach(([childKey, rec]) => {
+                    currentKendraRecords.push({ id: childKey, fullPath: `${path}/${childKey}`, ...rec });
+                });
+            }
+
+            currentKendraRecords.sort((a, b) => (a.schoolName || "").localeCompare(b.schoolName || "", "mr"));
+
+            statusEl.innerText = `✅ ${currentKendraRecords.length} नोंदी प्राप्त`;
+            renderKendraSchoolChips();
+            renderAll8KendraReports();
+            syncKendraPaymentUIState();
+        } catch (err) {
+            console.error("Fetch Kendra error:", err);
+            statusEl.innerText = "❌ डेटा आणताना त्रुटी आली";
+            alert("डेटा आणताना अडचण आली: " + err.message);
+        }
+    }
+
+    async function deleteKendraRecord(fullPath, schoolName) {
+        if (!confirm(`"${schoolName}" ची ही नोंद केंद्र संकलनातून काढायची का?`)) return;
+        try {
+            await rtdb.ref(fullPath).remove();
+            fetchKendraLiveData();
+        } catch (e) {
+            alert("डिलीट करताना त्रुटी: " + e.message);
+        }
+    }
+
+    function renderKendraSchoolChips() {
+        const box = document.getElementById("kendraSchoolSummaryBox");
+        const countEl = document.getElementById("kendraFoundCount");
+        const chipsEl = document.getElementById("kendraSchoolChips");
+        const payBox = document.getElementById("kendraPayBox");
+
+        if (currentKendraRecords.length === 0) {
+            box.style.display = "block";
+            payBox.style.display = "none";
+            document.getElementById("printAll8Btn").style.display = "none";
+            countEl.innerText = "या केंद्रासाठी व महिन्यासाठी अद्याप कोणत्याही शाळेचा डेटा आढळला नाही.";
+            chipsEl.innerHTML = "";
+            return;
+        }
+
+        box.style.display = "block";
+        payBox.style.display = "block";
+        const g15 = currentKendraRecords.filter(r => r.group === "1_5");
+        const g68 = currentKendraRecords.filter(r => r.group === "6_8");
+        countEl.innerText = `एकूण जमा नोंदी: ${currentKendraRecords.length} (इ. १ ते ५: ${g15.length} शाळा | इ. ६ ते ८: ${g68.length} शाळा)`;
+
+        chipsEl.innerHTML = currentKendraRecords.map(r => {
+            const grpLabel = r.group === "1_5" ? "१-५" : "६-८";
+            return `
+                <div class="school-chip">
+                    <span>${r.schoolName} (${grpLabel})</span>
+                    <button type="button" title="नोंद काढा" onclick="deleteKendraRecord('${r.fullPath}', '${r.schoolName}')">×</button>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function buildKendraHeaderHTML(deptHeader, reportTitle, kendraName, classLabel, monthLabel) {
+        return `
+            <div class="kendra-hdr-top">
+                <div class="kendra-hdr-dept">${deptHeader}</div>
+                <div class="kendra-hdr-scheme">प्रधानमंत्री पोषण शक्ती निर्माण योजना</div>
+                <div class="kendra-hdr-title">${reportTitle}</div>
+            </div>
+            <div class="kendra-hdr-meta">
+                <div>केंद्र :- ${kendraName}</div>
+                <div>इयत्ता :- ${classLabel}</div>
+                <div>माहे :- ${monthLabel}</div>
+            </div>
+        `;
+    }
+
+    function generateRiceCertificateHTML(records, group, kendraName, monthLabel, deptHeader, repId) {
+        const classLabel = group === "1_5" ? "1 ली ते 5 वी" : "6 वी ते 8 वी";
+        let sumPat = 0, sumDays = 0, sumBenef = 0;
+        let sumOpenM = 0, sumRecM = 0, sumTotM = 0, sumUsedM = 0, sumBalM = 0;
+
+        let rowsHTML = records.map((r, idx) => {
+            const openM = toMicro(r.open?.["तांदूळ"] || 0);
+            const recM = toMicro(r.received?.["तांदूळ"] || 0);
+            const totM = openM + recM;
+            const usedM = toMicro(r.consumed?.["तांदूळ"] || 0);
+            const balM = totM - usedM;
+
+            sumPat += (r.pat || 0);
+            sumDays += (r.cookedDays || 0);
+            sumBenef += (r.totalPresent || 0);
+            sumOpenM += openM;
+            sumRecM += recM;
+            sumTotM += totM;
+            sumUsedM += usedM;
+            sumBalM += balM;
+
+            const balVal = fromMicro(balM);
+            return `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td class="school-col">${r.schoolName}</td>
+                    <td>${r.pat || 0}</td>
+                    <td>${r.cookedDays || 0}</td>
+                    <td>${r.totalPresent || 0}</td>
+                    <td>${fmtClean(fromMicro(openM))}</td>
+                    <td>${fmtClean(fromMicro(recM))}</td>
+                    <td>${fmtClean(fromMicro(totM))}</td>
+                    <td>${fmtClean(fromMicro(usedM))}</td>
+                    <td class="${balVal < -0.00001 ? 'negative-stock' : ''}">${fmtClean(balVal)}</td>
+                </tr>
+            `;
+        }).join("");
+
+        return `
+            <div class="kendra-report-block" id="${repId}">
+                <div class="kendra-report-toolbar">
+                    <strong>अहवाल ${repId.replace('krep_', '')}: उपयोगिता प्रमाणपत्र (${classLabel})</strong>
+                    <button type="button" class="btn-kendra-print" onclick="downloadKendraReportPDF('${repId}')">📥 ही PDF डाउनलोड करा</button>
+                </div>
+                <div class="preview-scroll-box">
+                    <div class="kendra-sheet" id="sheet_${repId}">
+                        ${buildKendraHeaderHTML(deptHeader, "उपयोगिता प्रमाणपत्र", kendraName, classLabel, monthLabel)}
+                        <table class="kendra-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:45px;">अ.नं.</th>
+                                    <th style="min-width:190px;">शाळेचे नाव</th>
+                                    <th>पट</th>
+                                    <th>शा.पो.आ.<br>दिवस</th>
+                                    <th>लाभार्थी</th>
+                                    <th>मागील शिल्लक</th>
+                                    <th>प्राप्त</th>
+                                    <th>एकूण</th>
+                                    <th>शिजवलेला तांदूळ</th>
+                                    <th>शिल्लक</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHTML}
+                                <tr class="total-row">
+                                    <td></td>
+                                    <td>एकूण</td>
+                                    <td>${sumPat}</td>
+                                    <td>${sumDays}</td>
+                                    <td>${sumBenef}</td>
+                                    <td>${fmtClean(fromMicro(sumOpenM))}</td>
+                                    <td>${fmtClean(fromMicro(sumRecM))}</td>
+                                    <td>${fmtClean(fromMicro(sumTotM))}</td>
+                                    <td>${fmtClean(fromMicro(sumUsedM))}</td>
+                                    <td>${fmtClean(fromMicro(sumBalM))}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function generateExpenditureReportHTML(records, group, kendraName, monthLabel, deptHeader, repId) {
+        const classLabel = group === "1_5" ? "1 ली ते 5 वी" : "6 वी ते 8 वी";
+        let sumPat = 0, sumDays = 0;
+        let colTotalsM = {};
+        KENDRA_EXP_ITEMS.forEach(k => colTotalsM[k] = 0);
+
+        let rowsHTML = records.map((r, idx) => {
+            sumPat += (r.pat || 0);
+            sumDays += (r.cookedDays || 0);
+            let itemCells = KENDRA_EXP_ITEMS.map(item => {
+                const m = toMicro(r.consumed?.[item] || 0);
+                colTotalsM[item] += m;
+                return `<td>${fmtClean(fromMicro(m))}</td>`;
+            }).join("");
+
+            return `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td class="school-col">${r.schoolName}</td>
+                    <td>${r.pat || 0}</td>
+                    <td>${r.cookedDays || 0}</td>
+                    ${itemCells}
+                </tr>
+            `;
+        }).join("");
+
+        let colHeaders = KENDRA_EXP_ITEMS.map(item => `<th class="vertical-th">${KENDRA_SHORT_LABELS[item]}</th>`).join("");
+        let colNums = KENDRA_EXP_ITEMS.map((_, i) => `<th>${i + 5}</th>`).join("");
+        let totalCells = KENDRA_EXP_ITEMS.map(item => `<td>${fmtClean(fromMicro(colTotalsM[item]))}</td>`).join("");
+
+        return `
+            <div class="kendra-report-block" id="${repId}">
+                <div class="kendra-report-toolbar">
+                    <strong>अहवाल ${repId.replace('krep_', '')}: धान्यादी मालाचा खर्चाचा अहवाल (${classLabel})</strong>
+                    <button type="button" class="btn-kendra-print" onclick="downloadKendraReportPDF('${repId}')">📥 ही PDF डाउनलोड करा</button>
+                </div>
+                <div class="preview-scroll-box">
+                    <div class="kendra-sheet" id="sheet_${repId}">
+                        ${buildKendraHeaderHTML(deptHeader, "धान्यादी मालाचा खर्चाचा अहवाल", kendraName, classLabel, monthLabel)}
+                        <table class="kendra-table">
+                            <thead>
+                                <tr>
+                                    <th>अ.नं.</th>
+                                    <th style="min-width:175px;">शाळेचे नाव</th>
+                                    <th>पट</th>
+                                    <th style="font-size:0.7rem;">अन्न<br>शिजवून<br>दिलेले<br>दिवस</th>
+                                    ${colHeaders}
+                                </tr>
+                                <tr style="background:#f1f5f9;">
+                                    <th>1</th><th>2</th><th>3</th><th>4</th>${colNums}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHTML}
+                                <tr class="total-row">
+                                    <td></td>
+                                    <td>एकूण</td>
+                                    <td>${sumPat}</td>
+                                    <td>${sumDays}</td>
+                                    ${totalCells}
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function generateReceivedReportHTML(records, group, kendraName, monthLabel, deptHeader, repId) {
+        const classLabel = group === "1_5" ? "1 ली ते 5 वी" : "6 वी ते 8 वी";
+        let colTotalsM = {};
+        KENDRA_REC_ITEMS.forEach(k => colTotalsM[k] = 0);
+
+        let rowsHTML = records.map((r, idx) => {
+            let itemCells = KENDRA_REC_ITEMS.map(item => {
+                const m = toMicro(r.received?.[item] || 0);
+                colTotalsM[item] += m;
+                return `<td>${fmtClean(fromMicro(m))}</td>`;
+            }).join("");
+
+            return `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td class="school-col">${r.schoolName}</td>
+                    ${itemCells}
+                    <td>${r.receivedDate || "-"}</td>
+                </tr>
+            `;
+        }).join("");
+
+        let colHeaders = KENDRA_REC_ITEMS.map(item => `<th>${KENDRA_SHORT_LABELS[item]}</th>`).join("");
+        let colNums = KENDRA_REC_ITEMS.map((_, i) => `<th>${i + 3}</th>`).join("");
+        let totalCells = KENDRA_REC_ITEMS.map(item => `<td>${fmtClean(fromMicro(colTotalsM[item]))}</td>`).join("");
+
+        return `
+            <div class="kendra-report-block" id="${repId}">
+                <div class="kendra-report-toolbar">
+                    <strong>अहवाल ${repId.replace('krep_', '')}: प्राप्त धान्याची माहिती (${classLabel})</strong>
+                    <button type="button" class="btn-kendra-print" onclick="downloadKendraReportPDF('${repId}')">📥 ही PDF डाउनलोड करा</button>
+                </div>
+                <div class="preview-scroll-box">
+                    <div class="kendra-sheet" id="sheet_${repId}">
+                        ${buildKendraHeaderHTML(deptHeader, "प्राप्त धान्याची माहिती ( कि.ग्रॅम मध्ये )", kendraName, classLabel, monthLabel)}
+                        <table class="kendra-table">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2">अ.नं.</th>
+                                    <th rowspan="2" style="min-width:175px;">शाळेचे नाव</th>
+                                    <th colspan="${KENDRA_REC_ITEMS.length}">प्राप्त धान्याची माहिती ( कि.ग्रॅम मध्ये )</th>
+                                    <th rowspan="2">प्राप्त दिनांक</th>
+                                </tr>
+                                <tr>
+                                    ${colHeaders}
+                                </tr>
+                                <tr style="background:#f1f5f9;">
+                                    <th>1</th><th>2</th>${colNums}<th>${KENDRA_REC_ITEMS.length + 3}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHTML}
+                                <tr class="total-row">
+                                    <td></td>
+                                    <td>एकूण</td>
+                                    ${totalCells}
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function generateClosingBalanceHTML(records, group, kendraName, monthLabel, deptHeader, repId) {
+        const classLabel = group === "1_5" ? "1 ली ते 5 वी" : "6 वी ते 8 वी";
+        const itemsList = group === "1_5" ? KENDRA_EXP_ITEMS : KENDRA_REC_ITEMS;
+        let colTotalsM = {};
+        itemsList.forEach(k => colTotalsM[k] = 0);
+
+        let rowsHTML = records.map((r, idx) => {
+            let itemCells = itemsList.map(item => {
+                const openM = toMicro(r.open?.[item] || 0);
+                const recM = toMicro(r.received?.[item] || 0);
+                const usedM = toMicro(r.consumed?.[item] || 0);
+                const balM = (openM + recM) - usedM;
+                colTotalsM[item] += balM;
+                const balVal = fromMicro(balM);
+                return `<td class="${balVal < -0.00001 ? 'negative-stock' : ''}">${fmtClean(balVal)}</td>`;
+            }).join("");
+
+            return `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td class="school-col">${r.schoolName}</td>
+                    ${itemCells}
+                </tr>
+            `;
+        }).join("");
+
+        let colHeaders = itemsList.map(item => `<th>${KENDRA_SHORT_LABELS[item]}</th>`).join("");
+        let colNums = itemsList.map((_, i) => `<th>${i + 24}</th>`).join("");
+        let totalCells = itemsList.map(item => `<td>${fmtClean(fromMicro(colTotalsM[item]))}</td>`).join("");
+
+        const mainTitle = `माहे ${monthLabel} अखेरची शिल्लक ( कि.ग्रॅम मध्ये )`;
+
+        return `
+            <div class="kendra-report-block" id="${repId}">
+                <div class="kendra-report-toolbar">
+                    <strong>अहवाल ${repId.replace('krep_', '')}: माहे अखेरची शिल्लक (${classLabel})</strong>
+                    <button type="button" class="btn-kendra-print" onclick="downloadKendraReportPDF('${repId}')">📥 ही PDF डाउनलोड करा</button>
+                </div>
+                <div class="preview-scroll-box">
+                    <div class="kendra-sheet" id="sheet_${repId}">
+                        ${buildKendraHeaderHTML(deptHeader, mainTitle, kendraName, classLabel, monthLabel)}
+                        <table class="kendra-table">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2">अ.नं.</th>
+                                    <th rowspan="2" style="min-width:175px;">शाळेचे नाव</th>
+                                    <th colspan="${itemsList.length}">${mainTitle}</th>
+                                </tr>
+                                <tr>
+                                    ${colHeaders}
+                                </tr>
+                                <tr style="background:#f1f5f9;">
+                                    <th>1</th><th>2</th>${colNums}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHTML}
+                                <tr class="total-row">
+                                    <td></td>
+                                    <td>एकूण</td>
+                                    ${totalCells}
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderAll8KendraReports() {
+        const container = document.getElementById("kendraReportsContainer");
+        if (currentKendraRecords.length === 0) {
+            container.innerHTML = "";
+            return;
+        }
+
+        const kendraName = document.getElementById("kendraSearchName").value.trim();
+        const monthIdx = parseInt(document.getElementById("kendraMonthSelect").value);
+        const year = parseInt(document.getElementById("kendraYearSelect").value);
+        const monthLabel = `${MONTH_NAMES_MR[monthIdx]} ${year}`;
+        const deptHeader = document.getElementById("kendraDeptHeader").value.trim() || "पंचायत समिती राधानगरी शिक्षण विभाग";
+
+        const rec15 = currentKendraRecords.filter(r => r.group === "1_5");
+        const rec68 = currentKendraRecords.filter(r => r.group === "6_8");
+
+        let html = "";
+        if (rec15.length > 0) {
+            html += generateRiceCertificateHTML(rec15, "1_5", kendraName, monthLabel, deptHeader, "krep_1");
+            html += generateExpenditureReportHTML(rec15, "1_5", kendraName, monthLabel, deptHeader, "krep_3");
+            html += generateReceivedReportHTML(rec15, "1_5", kendraName, monthLabel, deptHeader, "krep_5");
+            html += generateClosingBalanceHTML(rec15, "1_5", kendraName, monthLabel, deptHeader, "krep_7");
+        }
+        if (rec68.length > 0) {
+            html += generateRiceCertificateHTML(rec68, "6_8", kendraName, monthLabel, deptHeader, "krep_2");
+            html += generateExpenditureReportHTML(rec68, "6_8", kendraName, monthLabel, deptHeader, "krep_4");
+            html += generateReceivedReportHTML(rec68, "6_8", kendraName, monthLabel, deptHeader, "krep_6");
+            html += generateClosingBalanceHTML(rec68, "6_8", kendraName, monthLabel, deptHeader, "krep_8");
+        }
+
+        container.innerHTML = html;
+    }
+
+    // ==================== DIRECT PDF GENERATION ENGINE (NO PRINT DIALOG) ====================
+    async function renderElementToPDFPage(pdf, element, orientation, isFirstPage) {
+        const clone = element.cloneNode(true);
+        const targetWidth = orientation === "portrait" ? 794 : 1123;
+        clone.style.position = "fixed";
+        clone.style.left = "-9999px";
+        clone.style.top = "0";
+        clone.style.width = targetWidth + "px";
+        clone.style.minWidth = targetWidth + "px";
+        clone.style.background = "#ffffff";
+        clone.style.padding = "18px";
+        clone.style.zIndex = "-1";
+        document.body.appendChild(clone);
+
+        try {
+            const canvas = await html2canvas(clone, {
+                scale: 2,
+                useCORS: true,
+                backgroundColor: "#ffffff",
+                width: targetWidth,
+                windowWidth: targetWidth
+            });
+
+            if (!isFirstPage) {
+                pdf.addPage("a4", orientation);
+            }
+
+            const pageWidth = pdf.internal.pageSize.getWidth();
+            const pageHeight = pdf.internal.pageSize.getHeight();
+            const margin = 8;
+            const maxW = pageWidth - margin * 2;
+            const maxH = pageHeight - margin * 2;
+
+            let imgW = maxW;
+            let imgH = (canvas.height * imgW) / canvas.width;
+
+            if (imgH > maxH) {
+                imgH = maxH;
+                imgW = (canvas.width * imgH) / canvas.height;
+            }
+
+            const xOffset = (pageWidth - imgW) / 2;
+            const imgData = canvas.toDataURL("image/jpeg", 0.95);
+            pdf.addImage(imgData, "JPEG", xOffset, margin, imgW, imgH);
+        } finally {
+            document.body.removeChild(clone);
+        }
+    }
+
+    async function handleDirectSchoolPDFDownload() {
+        if (!window.jspdf || !window.html2canvas) {
+            alert("PDF लायब्ररी लोड होत आहे, कृपया २ सेकंदांनी पुन्हा प्रयत्न करा.");
+            return;
+        }
+
+        const overlay = document.getElementById("pdfLoadingOverlay");
+        const msgEl = document.getElementById("pdfLoadingMsg");
+        msgEl.innerText = "प्रपत्र 'ब' ची १ पानाची A4 PDF तयार होत आहे...";
+        overlay.style.display = "flex";
+
+        try {
+            await syncReportToRealtimeDB();
+
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+            const wrapper = document.getElementById("report-preview-wrapper");
+
+            await renderElementToPDFPage(pdf, wrapper, "portrait", true);
+
+            const monthIdx = parseInt(document.getElementById("monthSelect").value);
+            const monthName = MONTH_NAMES_MR[monthIdx];
+            const groupLabel = currentGroup === "1_5" ? "1 ते 5" : "6 ते 8";
+            pdf.save(`उपयोगिता_${groupLabel}_${monthName}.pdf`);
+
+            isPaidUnlocked = false;
+            try {
+                localStorage.removeItem(PAID_UNLOCK_KEY);
+            } catch (e) {}
+            syncPaymentUIState();
+        } catch (err) {
+            console.error("Direct PDF generation error:", err);
+            alert("PDF तयार करताना त्रुटी आली: " + err.message);
+        } finally {
+            overlay.style.display = "none";
+        }
+    }
+
+    async function downloadKendraReportPDF(targetId) {
+        if (!isKendraUnlocked) {
+            alert("कृपया आधी ₹25 पेमेंट करा किंवा कूपन कोड (FREE100) वापरून केंद्र अहवाल अनलॉक करा.");
+            document.getElementById("kendraPayBox").scrollIntoView({ behavior: "smooth" });
+            return;
+        }
+
+        if (!window.jspdf || !window.html2canvas) {
+            alert("PDF लायब्ररी लोड होत आहे, कृपया २ सेकंदांनी पुन्हा प्रयत्न करा.");
+            return;
+        }
+
+        const overlay = document.getElementById("pdfLoadingOverlay");
+        const msgEl = document.getElementById("pdfLoadingMsg");
+        overlay.style.display = "flex";
+
+        try {
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+
+            const kendraName = document.getElementById("kendraSearchName").value.trim() || "केंद्र";
+            const monthIdx = parseInt(document.getElementById("kendraMonthSelect").value);
+            const monthName = MONTH_NAMES_MR[monthIdx];
+
+            if (targetId === "ALL") {
+                const sheets = document.querySelectorAll("#kendraReportsContainer .kendra-sheet");
+                if (sheets.length === 0) {
+                    overlay.style.display = "none";
+                    return;
+                }
+                for (let i = 0; i < sheets.length; i++) {
+                    msgEl.innerText = `एकूण ${sheets.length} पैकी अहवाल ${i + 1} तयार होत आहे...`;
+                    await renderElementToPDFPage(pdf, sheets[i], "landscape", i === 0);
+                }
+                pdf.save(`केंद्र_संकलन_सर्व_अहवाल_${kendraName}_${monthName}.pdf`);
+            } else {
+                msgEl.innerText = "निवडलेला केंद्र अहवाल PDF तयार होत आहे...";
+                const sheetEl = document.getElementById(`sheet_${targetId}`);
+                if (!sheetEl) {
+                    overlay.style.display = "none";
+                    return;
+                }
+                await renderElementToPDFPage(pdf, sheetEl, "landscape", true);
+                const repNum = targetId.replace("krep_", "");
+                pdf.save(`केंद्र_अहवाल_${repNum}_${kendraName}_${monthName}.pdf`);
+            }
+        } catch (err) {
+            console.error("Kendra PDF generation error:", err);
+            alert("केंद्र PDF तयार करताना त्रुटी आली: " + err.message);
+        } finally {
+            overlay.style.display = "none";
+        }
+    }
+
+    // ==================== COUPON & PAYMENT STATE MANAGEMENT ====================
+    function toggleCouponBox(rowId) {
+        const row = document.getElementById(rowId);
+        row.style.display = (row.style.display === "flex") ? "none" : "flex";
+    }
+
+    function applyCoupon(target) {
+        const inputId = target === "school" ? "schoolCouponInput" : "kendraCouponInput";
+        const code = (document.getElementById(inputId).value || "").trim().toUpperCase();
+
+        if (code === VALID_COUPON_CODE) {
+            if (target === "school") {
+                isPaidUnlocked = true;
+                try {
+                    localStorage.setItem(PAID_UNLOCK_KEY, "1");
+                } catch (e) {}
+                document.getElementById("paidBannerTitle").innerText = "🎟️ कूपन कोड लागू झाला (FREE100)!";
+                syncPaymentUIState();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+                isKendraUnlocked = true;
+                try {
+                    localStorage.setItem(KENDRA_UNLOCK_KEY, "1");
+                } catch (e) {}
+                syncKendraPaymentUIState();
+                alert("✅ कूपन कोड लागू झाला! आता तुम्ही सर्व ८ केंद्र PDF थेट डाउनलोड करू शकता.");
+            }
+        } else {
+            alert("❌ चुकीचा कूपन कोड! कृपया योग्य कूपन कोड टाका.");
+        }
     }
 
     function syncPaymentUIState() {
         const topBanner = document.getElementById("paidTopBanner");
         const bottomInfo = document.getElementById("bottomInfoText");
         const bottomBtn = document.getElementById("bottomActionBtn");
+        const couponWrap = document.getElementById("schoolCouponWrapper");
 
         if (isPaidUnlocked) {
             topBanner.style.display = "block";
-            bottomInfo.innerText = "✅ पेमेंट यशस्वी झाले आहे! खालील बटण दाबून PDF डाउनलोड करा";
+            bottomInfo.innerText = "✅ अनलॉक झाले आहे! खालील बटण दाबून PDF थेट डाउनलोड करा";
             bottomBtn.innerText = "📥 Download PDF";
+            couponWrap.style.display = "none";
         } else {
             topBanner.style.display = "none";
-            bottomInfo.innerText = "फक्त १७ रुपये मध्ये PDF डाउनलोड करा";
+            bottomInfo.innerText = "फक्त 17 रुपये मध्ये PDF डाउनलोड करा";
             bottomBtn.innerText = "Pay Now";
+            couponWrap.style.display = "block";
+        }
+    }
+
+    function syncKendraPaymentUIState() {
+        const statusText = document.getElementById("kendraPayStatusText");
+        const actionsDiv = document.getElementById("kendraPayActions");
+        const printAllBtn = document.getElementById("printAll8Btn");
+
+        if (isKendraUnlocked) {
+            statusText.innerText = "✅ केंद्र एकत्रीकरण अनलॉक झाले आहे! आता तुम्ही सर्व ८ अहवाल थेट PDF डाउनलोड करू शकता.";
+            actionsDiv.style.display = "none";
+            if (currentKendraRecords.length > 0) {
+                printAllBtn.style.display = "inline-block";
+            }
+        } else {
+            statusText.innerText = "केंद्राचे सर्व ८ अहवाल PDF डाउनलोड करण्यासाठी फक्त 25 रुपये शुल्क आहे";
+            actionsDiv.style.display = "block";
+            printAllBtn.style.display = "none";
         }
     }
 
     function handleBottomButtonClick() {
         if (isPaidUnlocked) {
-            handleDownloadClick();
+            handleDirectSchoolPDFDownload();
         } else {
-            saveSchoolProfile();
-            saveActiveSelection();
+            saveSchoolIdentityOnly();
             updateReport();
-            window.location.href = RAZORPAY_PAYMENT_LINK;
+            syncReportToRealtimeDB();
+            window.location.href = RAZORPAY_PAYMENT_LINK_SCHOOL;
         }
     }
 
-    function handleDownloadClick() {
-        triggerOfficialPDFPrint();
-        // Reset unlock state after download so next month / next report requires payment again
-        setTimeout(() => {
-            isPaidUnlocked = false;
-            try {
-                localStorage.removeItem(PAID_UNLOCK_KEY);
-            } catch (e) {}
-            syncPaymentUIState();
-        }, 2000);
-    }
-
-    function triggerOfficialPDFPrint() {
-        const monthIdx = parseInt(document.getElementById("monthSelect").value);
-        const monthName = MONTH_NAMES_MR[monthIdx];
-        const groupLabel = currentGroup === "1_5" ? "1 ते 5" : "6 ते 8";
-        const originalTitle = document.title;
-
-        document.title = `उपयोगिता ${groupLabel} - ${monthName}`;
-        window.print();
-
-        setTimeout(() => {
-            document.title = originalTitle;
-        }, 1500);
+    function handleKendraPayClick() {
+        if (RAZORPAY_PAYMENT_LINK_KENDRA) {
+            window.location.href = RAZORPAY_PAYMENT_LINK_KENDRA;
+        } else {
+            alert("₹25 चे Razorpay पेमेंट पेज अद्याप जोडलेले नाही. चाचणीसाठी खालील 'कूपन कोड आहे का?' वर क्लिक करून FREE100 हा कोड वापरा.");
+            toggleCouponBox("kendraCouponRow");
+        }
     }
 
     function checkPaymentReturn() {
@@ -1379,18 +2500,30 @@
             try {
                 localStorage.setItem(PAID_UNLOCK_KEY, "1");
             } catch (e) {}
-
+            document.getElementById("paidBannerTitle").innerText = "✅ पेमेंट यशस्वी झाले!";
             const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
             window.history.replaceState({}, document.title, cleanUrl);
+        } else if (urlParams.get("kpaid") === "1") {
+            isKendraUnlocked = true;
+            try {
+                localStorage.setItem(KENDRA_UNLOCK_KEY, "1");
+            } catch (e) {}
+            const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+            window.history.replaceState({}, document.title, cleanUrl);
+            switchMainTab("kendra");
         } else {
             try {
                 if (localStorage.getItem(PAID_UNLOCK_KEY) === "1") {
                     isPaidUnlocked = true;
                 }
+                if (localStorage.getItem(KENDRA_UNLOCK_KEY) === "1") {
+                    isKendraUnlocked = true;
+                }
             } catch (e) {}
         }
 
         syncPaymentUIState();
+        syncKendraPaymentUIState();
         if (isPaidUnlocked) {
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
@@ -1398,7 +2531,8 @@
 
     window.onload = function() {
         initStockInputs();
-        loadStore();
+        loadSchoolIdentity();
+        resetFreshMonthInputs();
         loadMonthWorkspace();
         checkPaymentReturn();
     };
