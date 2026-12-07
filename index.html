@@ -8,6 +8,7 @@
         :root {
             --primary: #1e3a8a;
             --secondary: #2563eb;
+            --teal: #0f766e;
             --bg: #f1f5f9;
             --card: #ffffff;
             --border: #cbd5e1;
@@ -108,12 +109,12 @@
         }
 
         .tab-btn.kendra-tab {
-            border-color: #0f766e;
-            color: #0f766e;
+            border-color: var(--teal);
+            color: var(--teal);
         }
 
         .tab-btn.kendra-tab.active {
-            background: #0f766e;
+            background: var(--teal);
             color: white;
             box-shadow: 0 4px 8px rgba(15, 118, 110, 0.25);
         }
@@ -164,6 +165,35 @@
             background: #fff;
         }
 
+        .kendra-code-bar {
+            background: #f0fdfa;
+            border: 1.5px solid #99f6e4;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 14px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .kendra-code-bar .form-group {
+            flex: 1;
+            min-width: 170px;
+        }
+
+        .btn-load-kendra {
+            background: var(--teal);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            height: 42px;
+        }
+
         .cloud-badge {
             font-size: 0.78rem;
             background: #e0f2fe;
@@ -171,6 +201,19 @@
             padding: 4px 10px;
             border-radius: 12px;
             font-weight: 700;
+        }
+
+        .combo-active-strip {
+            display: none;
+            background: #dcfce7;
+            border: 1.5px solid #16a34a;
+            color: #14532d;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            text-align: center;
         }
 
         .stats-strip {
@@ -214,10 +257,6 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-        }
-
-        .btn-toggle-cal:active {
-            background: #e2e8f0;
         }
 
         #calendarSectionWrapper {
@@ -402,22 +441,6 @@
             border-radius: 8px;
             font-size: 0.85rem;
             margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .btn-fetch-prev {
-            background: #2563eb;
-            color: white;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
         }
 
         .stock-grid {
@@ -566,7 +589,7 @@
             color: #ffffff;
             border: none;
             padding: 14px 36px;
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             font-weight: 700;
             border-radius: 10px;
             cursor: pointer;
@@ -575,23 +598,20 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
-        .btn-pay-green:hover {
-            box-shadow: 0 6px 16px rgba(22, 163, 74, 0.45);
+        .btn-combo-gold {
+            background: linear-gradient(135deg, #d97706, #b45309);
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(217, 119, 6, 0.35);
         }
 
-        .btn-pay-green:active {
-            transform: scale(0.98);
-        }
-
-        .btn-pay-green:disabled {
-            opacity: 0.7;
-            cursor: wait;
-        }
-
-        /* Coupon Box Styling */
         .coupon-toggle-link {
             background: none;
             border: none;
@@ -609,7 +629,7 @@
             justify-content: center;
             align-items: center;
             flex-wrap: wrap;
-            margin-top: 4px;
+            margin-top: 6px;
         }
 
         .coupon-input-row input {
@@ -634,59 +654,116 @@
             cursor: pointer;
         }
 
-        /* Kendra Dashboard Specific Styles */
-        .kendra-controls-row {
+        /* Kendra Dashboard & Registration Styles */
+        .kendra-mode-switch {
             display: flex;
-            gap: 10px;
+            gap: 8px;
+            margin-bottom: 14px;
             flex-wrap: wrap;
-            align-items: flex-end;
-            margin-top: 12px;
         }
 
-        .btn-kendra-fetch {
-            background: #0f766e;
-            color: white;
-            border: none;
-            padding: 11px 20px;
+        .kmode-btn {
+            flex: 1;
+            min-width: 160px;
+            padding: 10px 12px;
             border-radius: 8px;
+            border: 1.5px solid var(--teal);
+            background: white;
+            color: var(--teal);
             font-weight: 700;
-            font-size: 0.98rem;
+            font-size: 0.9rem;
             cursor: pointer;
         }
 
-        .btn-kendra-print {
-            background: #1e3a8a;
+        .kmode-btn.active {
+            background: var(--teal);
             color: white;
-            border: none;
-            padding: 9px 14px;
-            border-radius: 7px;
-            font-weight: 700;
-            font-size: 0.86rem;
-            cursor: pointer;
+        }
+
+        .reg-school-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .reg-school-row input[type="text"] {
+            flex: 1;
+            min-width: 180px;
+            padding: 8px;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            font-size: 0.92rem;
+        }
+
+        .reg-school-row label {
+            font-size: 0.85rem;
+            font-weight: 600;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-        }
-
-        .btn-kendra-print:disabled {
-            opacity: 0.7;
-            cursor: wait;
-        }
-
-        .btn-kendra-print-all {
-            background: #15803d;
-            color: white;
-            border: none;
-            padding: 11px 18px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.95rem;
+            gap: 4px;
             cursor: pointer;
         }
 
-        .btn-kendra-print-all:disabled {
-            opacity: 0.7;
-            cursor: wait;
+        .btn-del-row {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fca5a5;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .status-board-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .status-card {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.86rem;
+        }
+
+        .status-card.submitted {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+
+        .status-card.pending {
+            background: #fef2f2;
+            border-color: #fca5a5;
+        }
+
+        .status-pill {
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        .status-pill.ok {
+            background: #16a34a;
+            color: white;
+        }
+
+        .status-pill.wait {
+            background: #dc2626;
+            color: white;
         }
 
         .kendra-pay-box {
@@ -696,6 +773,14 @@
             padding: 14px;
             margin-top: 14px;
             text-align: center;
+        }
+
+        .kendra-pay-options {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
         }
 
         .kendra-report-block {
@@ -717,6 +802,28 @@
             border-bottom: 1px dashed #cbd5e1;
         }
 
+        .btn-kendra-print {
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            cursor: pointer;
+        }
+
+        .btn-kendra-print-all {
+            background: #15803d;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
         .kendra-sheet {
             min-width: 960px;
             background: white;
@@ -729,21 +836,9 @@
             margin-bottom: 6px;
         }
 
-        .kendra-hdr-dept {
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        .kendra-hdr-scheme {
-            font-size: 0.95rem;
-            font-weight: 700;
-        }
-
-        .kendra-hdr-title {
-            font-size: 1.12rem;
-            font-weight: 800;
-            margin-top: 2px;
-        }
+        .kendra-hdr-dept { font-size: 0.9rem; font-weight: 600; }
+        .kendra-hdr-scheme { font-size: 0.95rem; font-weight: 700; }
+        .kendra-hdr-title { font-size: 1.12rem; font-weight: 800; margin-top: 2px; }
 
         .kendra-hdr-meta {
             display: flex;
@@ -766,11 +861,11 @@
         }
 
         .kendra-table th.vertical-th {
-            writing-mode: vertical-rl;
-            transform: rotate(180deg);
-            height: 68px;
-            white-space: nowrap;
-            padding: 4px 2px;
+            font-size: 0.72rem;
+            line-height: 1.2;
+            padding: 5px 2px;
+            word-break: break-word;
+            min-width: 38px;
         }
 
         .kendra-table td.school-col {
@@ -786,37 +881,6 @@
             border-top: 2px solid #000;
         }
 
-        .school-chip-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 8px;
-        }
-
-        .school-chip {
-            background: #f0fdf4;
-            border: 1px solid #86efac;
-            color: #166534;
-            padding: 4px 10px;
-            border-radius: 16px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .school-chip button {
-            background: none;
-            border: none;
-            color: #dc2626;
-            font-weight: bold;
-            cursor: pointer;
-            padding: 0 2px;
-            font-size: 0.95rem;
-        }
-
-        /* Loading Overlay for Direct PDF Generation */
         .pdf-loading-overlay {
             display: none;
             position: fixed;
@@ -838,22 +902,11 @@
             box-shadow: 0 10px 25px rgba(0,0,0,0.3);
         }
 
-        .pdf-loading-box h4 {
-            margin: 0 0 8px 0;
-            color: #1e3a8a;
-            font-size: 1.1rem;
-        }
-
-        .pdf-loading-box p {
-            margin: 0;
-            color: #475569;
-            font-size: 0.88rem;
-        }
+        .pdf-loading-box h4 { margin: 0 0 8px 0; color: #1e3a8a; font-size: 1.1rem; }
+        .pdf-loading-box p { margin: 0; color: #475569; font-size: 0.88rem; }
 
         @media (max-width: 600px) {
-            .btn-pay-green {
-                width: 100%;
-            }
+            .btn-pay-green, .btn-combo-gold { width: 100%; }
         }
     </style>
 </head>
@@ -869,14 +922,14 @@
 <div class="container">
     <div class="header-banner">
         <h1>प्रधानमंत्री पोषण शक्ती निर्माण योजना</h1>
-        <p>मासिक प्रपत्र 'ब' व केंद्र एकत्रीकरण (८ अहवाल) प्रणाली</p>
+        <p>मासिक प्रपत्र 'ब' व स्मार्ट केंद्र एकत्रीकरण प्रणाली</p>
     </div>
 
-    <!-- Top Paid / Coupon Unlocked Banner -->
+    <!-- Top Unlocked Banner -->
     <div class="paid-success-banner" id="paidTopBanner">
-        <h3 id="paidBannerTitle">✅ पेमेंट यशस्वी झाले!</h3>
-        <p>आता तुमची प्रपत्र 'ब' ची १ पानाची A4 PDF थेट डाउनलोड करण्यासाठी खालील बटणावर क्लिक करा.</p>
-        <button type="button" class="btn-pay-green" onclick="handleDirectSchoolPDFDownload()">📥 Download PDF</button>
+        <h3 id="paidBannerTitle">✅ अनलॉक झाले आहे!</h3>
+        <p>प्रपत्र 'ब' डाउनलोड करताच तुमचा अंतिम (Final) डेटा आपोआप केंद्राच्या मुख्य बेरजेत जमा होईल.</p>
+        <button type="button" class="btn-pay-green" onclick="handleDirectSchoolPDFDownload()">📥 Download PDF व केंद्रात जमा करा</button>
     </div>
 
     <div class="class-tabs">
@@ -890,20 +943,36 @@
         <div class="card">
             <h2>
                 <span>१. शाळेची व महिन्याची माहिती</span>
-                <span class="cloud-badge" id="cloudSyncStatus">☁️ Firebase क्लाउड जोडलेले</span>
+                <span class="cloud-badge" id="cloudSyncStatus">🔒 PDF डाउनलोडनंतरच केंद्रात जमा होईल</span>
             </h2>
+
+            <!-- Kendra Code Master Lookup Bar -->
+            <div class="kendra-code-bar">
+                <div class="form-group">
+                    <label>केंद्र कोड (केंद्रप्रमुखांनी दिलेला, उदा. KOTE01):</label>
+                    <input type="text" id="schoolKendraCode" style="text-transform:uppercase; font-weight:700;" placeholder="उदा. KOTE01" oninput="saveSchoolIdentityOnly();">
+                </div>
+                <button type="button" class="btn-load-kendra" onclick="loadKendraMasterForSchool()">🔄 केंद्र व शाळा यादी आणा</button>
+            </div>
+
+            <div class="combo-active-strip" id="schoolComboBadge">
+                🌟 या केंद्राचा "कॉम्बो पास" सक्रिय आहे! तुम्हाला या महिन्याची PDF पूर्णपणे मोफत डाउनलोड करता येईल.
+            </div>
+
             <div class="grid-form">
                 <div class="form-group">
-                    <label>केंद्राचे नाव (केंद्र संकलनासाठी आवश्यक):</label>
-                    <input type="text" id="kendraName" placeholder="उदा. कोते" oninput="saveSchoolIdentityOnly(); updateReport(); schedulePrevMonthLookup(); scheduleCloudSync();">
+                    <label>केंद्राचे नाव:</label>
+                    <input type="text" id="kendraName" placeholder="उदा. कोते" oninput="saveSchoolIdentityOnly(); updateReport();">
                 </div>
                 <div class="form-group">
                     <label>शाळेचे नाव:</label>
-                    <input type="text" id="schoolName" placeholder="उदा. केंद्र शाळा कोते" oninput="saveSchoolIdentityOnly(); updateReport(); schedulePrevMonthLookup(); scheduleCloudSync();">
+                    <!-- Dropdown appears when Kendra Code is loaded; text input fallback otherwise -->
+                    <select id="schoolNameSelect" style="display:none;" onchange="onSchoolDropdownSelect()"></select>
+                    <input type="text" id="schoolName" placeholder="उदा. केंद्र शाळा कोते" oninput="saveSchoolIdentityOnly(); updateReport(); schedulePrevMonthLookup();">
                 </div>
                 <div class="form-group">
                     <label>तालुका:</label>
-                    <input type="text" id="talukaName" value="राधानगरी" placeholder="तालुका टाइप करा" oninput="saveSchoolIdentityOnly(); updateReport(); scheduleCloudSync();">
+                    <input type="text" id="talukaName" value="राधानगरी" placeholder="तालुका टाइप करा" oninput="saveSchoolIdentityOnly(); updateReport();">
                 </div>
                 <div class="form-group">
                     <label>जिल्हा:</label>
@@ -911,11 +980,11 @@
                 </div>
                 <div class="form-group">
                     <label id="patInputLabel">इ. १ ली ते ५ वी एकूण पट:</label>
-                    <input type="number" id="totalPat" value="50" min="0" inputmode="numeric" oninput="saveSchoolIdentityOnly(); onPatChange(); scheduleCloudSync();">
+                    <input type="number" id="totalPat" value="50" min="0" inputmode="numeric" oninput="saveSchoolIdentityOnly(); onPatChange();">
                 </div>
                 <div class="form-group">
                     <label>महिना निवडा:</label>
-                    <select id="monthSelect" onchange="saveSchoolIdentityOnly(); resetFreshMonthInputs(); loadMonthWorkspace(); scheduleCloudSync();">
+                    <select id="monthSelect" onchange="saveSchoolIdentityOnly(); resetFreshMonthInputs(); loadMonthWorkspace(); checkSchoolComboPass();">
                         <option value="0">जानेवारी</option>
                         <option value="1">फेब्रुवारी</option>
                         <option value="2">मार्च</option>
@@ -932,7 +1001,7 @@
                 </div>
                 <div class="form-group">
                     <label>वर्ष निवडा:</label>
-                    <select id="yearSelect" onchange="saveSchoolIdentityOnly(); resetFreshMonthInputs(); loadMonthWorkspace(); scheduleCloudSync();">
+                    <select id="yearSelect" onchange="saveSchoolIdentityOnly(); resetFreshMonthInputs(); loadMonthWorkspace(); checkSchoolComboPass();">
                         <option value="2025">२०२५</option>
                         <option value="2026" selected>२०२६</option>
                         <option value="2027">२०२७</option>
@@ -940,7 +1009,7 @@
                 </div>
                 <div class="form-group">
                     <label>धान्यादी माल प्राप्त दिनांक:</label>
-                    <input type="text" id="receivedDate" value="" placeholder="उदा. २१.१०.२६" oninput="updateReport(); scheduleCloudSync();">
+                    <input type="text" id="receivedDate" value="" placeholder="उदा. २१.१०.२६" oninput="updateReport();">
                 </div>
             </div>
         </div>
@@ -972,8 +1041,7 @@
         <div class="card">
             <h2>३. मागील शिल्लक व प्राप्त माल (कि.ग्रॅ. मध्ये)</h2>
             <div class="auto-stock-banner">
-                <span id="prevMonthStatusText">ℹ️ केंद्र व शाळेचे नाव टाकल्यास मागील महिन्याची शिल्लक Firebase मधून आपोआप येईल. प्राप्त माल रकाना रिकामा ठेवला आहे.</span>
-                <button type="button" class="btn-fetch-prev" onclick="fetchPrevMonthClosingFromFirebase(true)">🔄 मागील शिल्लक आणा</button>
+                <span id="prevMonthStatusText">ℹ️ केंद्र कोड व शाळा निवडल्यास मागील महिन्याची शिल्लक आपोआप येईल. प्राप्त माल रकाना रिकामा ठेवला आहे.</span>
             </div>
             <div class="stock-grid" id="stockInputGrid"></div>
         </div>
@@ -1068,89 +1136,150 @@
 
         <!-- Bottom Payment / Coupon / Direct PDF Download Section -->
         <div class="bottom-download-box">
-            <div class="bottom-info" id="bottomInfoText">फक्त 17 रुपये मध्ये PDF डाउनलोड करा</div>
+            <div class="bottom-info" id="bottomInfoText">फक्त 17 रुपये मध्ये PDF डाउनलोड करा (आणि केंद्रात अंतिम जमा करा)</div>
             <button type="button" class="btn-pay-green" id="bottomActionBtn" onclick="handleBottomButtonClick()">Pay Now</button>
 
             <div id="schoolCouponWrapper">
                 <button type="button" class="coupon-toggle-link" onclick="toggleCouponBox('schoolCouponRow')">🎟️ कूपन कोड आहे का? येथे क्लिक करा</button>
                 <div class="coupon-input-row" id="schoolCouponRow">
-                    <input type="text" id="schoolCouponInput" placeholder="कूपन कोड टाका">
+                    <input type="text" id="schoolCouponInput" autocomplete="off" value="" placeholder="कूपन कोड टाका">
                     <button type="button" class="btn-apply-coupon" onclick="applyCoupon('school')">Apply</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ==================== KENDRA AGGREGATION SECTION (8 REPORTS) ==================== -->
+    <!-- ==================== KENDRA MASTER & DASHBOARD SECTION ==================== -->
     <div id="kendraViewSection" style="display:none;">
-        <div class="card" id="kendraSetupCard">
+        <div class="card">
             <h2>
-                <span>🏢 केंद्र एकत्रीकरण (८ एकत्रित PDF अहवाल)</span>
-                <span class="cloud-badge" id="kendraLiveStatus">Firebase क्लाउड संकलन</span>
+                <span>🏢 स्मार्ट केंद्र एकत्रीकरण डॅशबोर्ड</span>
+                <span class="cloud-badge" id="kendraLiveStatus">केंद्र कोड प्रणाली</span>
             </h2>
-            <p style="margin:0 0 12px 0; font-size:0.88rem; color:#475569;">
-                केंद्रातील सर्व शाळांनी आपापल्या मोबाईलवरून माहिती भरल्यानंतर येथे केंद्राचे नाव व महिना निवडून ८ ही अहवाल आपोआप तयार होतील.
-            </p>
-            <div class="grid-form">
-                <div class="form-group">
-                    <label>केंद्राचे नाव:</label>
-                    <input type="text" id="kendraSearchName" placeholder="उदा. कोते">
-                </div>
-                <div class="form-group">
-                    <label>महिना:</label>
-                    <select id="kendraMonthSelect">
-                        <option value="0">जानेवारी</option>
-                        <option value="1">फेब्रुवारी</option>
-                        <option value="2">मार्च</option>
-                        <option value="3">एप्रिल</option>
-                        <option value="4">मे</option>
-                        <option value="5">जून</option>
-                        <option value="6">जुलै</option>
-                        <option value="7">ऑगस्ट</option>
-                        <option value="8">सप्टेंबर</option>
-                        <option value="9">ऑक्टोबर</option>
-                        <option value="10" selected>नोव्हेंबर</option>
-                        <option value="11">डिसेंबर</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>वर्ष:</label>
-                    <select id="kendraYearSelect">
-                        <option value="2025">२०२५</option>
-                        <option value="2026" selected>२०२६</option>
-                        <option value="2027">२०२७</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>विभाग / पंचायत समिती नाव (अहवाल शीर्षकासाठी):</label>
-                    <input type="text" id="kendraDeptHeader" value="पंचायत समिती राधानगरी शिक्षण विभाग">
-                </div>
-            </div>
-            <div class="kendra-controls-row">
-                <button type="button" class="btn-kendra-fetch" onclick="fetchKendraLiveData()">🔄 केंद्राचा डेटा आणा व ८ अहवाल तयार करा</button>
-                <button type="button" class="btn-kendra-print-all" id="printAll8Btn" style="display:none;" onclick="downloadKendraReportPDF('ALL')">📥 सर्व ८ अहवाल एकत्र PDF डाउनलोड करा</button>
+
+            <div class="kendra-mode-switch">
+                <button type="button" class="kmode-btn active" id="btnModeDash" onclick="switchKendraMode('dash')">📊 केंद्र डॅशबोर्ड व ८ अहवाल</button>
+                <button type="button" class="kmode-btn" id="btnModeReg" onclick="switchKendraMode('reg')">➕ नवीन केंद्र / शाळा यादी नोंदणी</button>
             </div>
 
-            <!-- Kendra Payment / Coupon Unlock Box (₹25 ready + FREE100 coupon) -->
-            <div class="kendra-pay-box" id="kendraPayBox" style="display:none;">
-                <div style="font-weight:700; color:#0f766e; font-size:1rem; margin-bottom:8px;" id="kendraPayStatusText">
-                    केंद्राचे सर्व ८ अहवाल PDF डाउनलोड करण्यासाठी फक्त 25 रुपये शुल्क आहे
+            <!-- SUB-VIEW 1: KENDRA LOGIN & LIVE DASHBOARD -->
+            <div id="kendraDashPanel">
+                <div class="grid-form">
+                    <div class="form-group">
+                        <label>केंद्र कोड (उदा. KOTE01):</label>
+                        <input type="text" id="kendraLoginCode" style="text-transform:uppercase; font-weight:700;" placeholder="उदा. KOTE01">
+                    </div>
+                    <div class="form-group">
+                        <label>४-अंकी पिन (PIN):</label>
+                        <input type="password" id="kendraLoginPin" maxlength="6" inputmode="numeric" placeholder="****">
+                    </div>
+                    <div class="form-group">
+                        <label>महिना:</label>
+                        <select id="kendraMonthSelect">
+                            <option value="0">जानेवारी</option>
+                            <option value="1">फेब्रुवारी</option>
+                            <option value="2">मार्च</option>
+                            <option value="3">एप्रिल</option>
+                            <option value="4">मे</option>
+                            <option value="5">जून</option>
+                            <option value="6">जुलै</option>
+                            <option value="7">ऑगस्ट</option>
+                            <option value="8">सप्टेंबर</option>
+                            <option value="9">ऑक्टोबर</option>
+                            <option value="10" selected>नोव्हेंबर</option>
+                            <option value="11">डिसेंबर</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>वर्ष:</label>
+                        <select id="kendraYearSelect">
+                            <option value="2025">२०२५</option>
+                            <option value="2026" selected>२०२६</option>
+                            <option value="2027">२०२७</option>
+                        </select>
+                    </div>
                 </div>
-                <div id="kendraPayActions">
-                    <button type="button" class="btn-pay-green" style="padding:11px 28px; font-size:1rem;" onclick="handleKendraPayClick()">Pay Now (₹25)</button>
-                    <div style="margin-top:8px;">
-                        <button type="button" class="coupon-toggle-link" onclick="toggleCouponBox('kendraCouponRow')">🎟️ कूपन कोड आहे का? येथे क्लिक करा</button>
-                        <div class="coupon-input-row" id="kendraCouponRow">
-                            <input type="text" id="kendraCouponInput" placeholder="कूपन कोड टाका">
-                            <button type="button" class="btn-apply-coupon" onclick="applyCoupon('kendra')">Apply</button>
+                <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" class="btn-load-kendra" style="height:auto; padding:11px 20px;" onclick="openKendraDashboard()">🔓 केंद्र डॅशबोर्ड उघडा व तपासा</button>
+                    <button type="button" class="btn-kendra-print-all" id="printAll8Btn" style="display:none;" onclick="downloadKendraReportPDF('ALL')">📥 सर्व ८ अहवाल एकत्र PDF डाउनलोड करा</button>
+                </div>
+
+                <!-- Pending vs Submitted Dashboard -->
+                <div id="kendraStatusBoardWrapper" style="display:none; margin-top:16px; padding-top:14px; border-top:1px dashed #cbd5e1;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                        <strong style="color:#0f766e; font-size:1rem;" id="kendraDashTitle">केंद्र स्थिती:</strong>
+                        <span style="font-size:0.85rem; font-weight:700;" id="kendraSummaryCounts"></span>
+                    </div>
+                    <div style="font-size:0.84rem; font-weight:700; color:#1e3a8a; margin-top:8px;">इयत्ता १ ते ५ शाळा स्थिती:</div>
+                    <div class="status-board-grid" id="statusBoard15"></div>
+                    <div style="font-size:0.84rem; font-weight:700; color:#1e3a8a; margin-top:14px;">इयत्ता ६ ते ८ शाळा स्थिती:</div>
+                    <div class="status-board-grid" id="statusBoard68"></div>
+                </div>
+
+                <!-- Kendra Payment / Combo Pass Box -->
+                <div class="kendra-pay-box" id="kendraPayBox" style="display:none;">
+                    <div style="font-weight:700; color:#0f766e; font-size:1rem;" id="kendraPayStatusText">
+                        केंद्र अहवाल डाउनलोड करण्यासाठी खालील पर्याय निवडा:
+                    </div>
+                    <div id="kendraPayActions">
+                        <div class="kendra-pay-options">
+                            <button type="button" class="btn-pay-green" style="padding:11px 22px; font-size:0.95rem;" onclick="handleKendraPayClick('single')">फक्त ८ केंद्र अहवाल (₹25)</button>
+                            <button type="button" class="btn-combo-gold" onclick="handleKendraPayClick('combo')">🌟 संपूर्ण केंद्र कॉम्बो पास (₹199 - सर्व शाळा मोफत + ८ अहवाल)</button>
+                        </div>
+                        <div style="margin-top:10px;">
+                            <button type="button" class="coupon-toggle-link" onclick="toggleCouponBox('kendraCouponRow')">🎟️ कूपन कोड आहे का? येथे क्लिक करा</button>
+                            <div class="coupon-input-row" id="kendraCouponRow">
+                                <input type="text" id="kendraCouponInput" autocomplete="off" value="" placeholder="कूपन कोड टाका">
+                                <button type="button" class="btn-apply-coupon" onclick="applyCoupon('kendra')">Apply</button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div id="kendraSchoolSummaryBox" style="margin-top:14px; display:none;">
-                <div style="font-weight:700; font-size:0.9rem; color:#0f766e;" id="kendraFoundCount"></div>
-                <div class="school-chip-list" id="kendraSchoolChips"></div>
+            <!-- SUB-VIEW 2: NEW KENDRA REGISTRATION (MASTER LIST) -->
+            <div id="kendraRegPanel" style="display:none;">
+                <p style="margin:0 0 12px 0; font-size:0.88rem; color:#475569;">
+                    येथे केंद्रप्रमुख एकदाच आपल्या केंद्राचा <strong>केंद्र कोड</strong>, <strong>४-अंकी पिन</strong> आणि केंद्रातील सर्व शाळांची नावे नोंदवू शकतात. नंतर सर्व शिक्षकांना फक्त केंद्र कोड द्यायचा आहे.
+                </p>
+                <div class="grid-form">
+                    <div class="form-group">
+                        <label>नवीन केंद्र कोड (इंग्रजी अक्षरे/अंक, उदा. KOTE01):</label>
+                        <input type="text" id="regKendraCode" style="text-transform:uppercase; font-weight:700;" placeholder="उदा. KOTE01">
+                    </div>
+                    <div class="form-group">
+                        <label>४-अंकी गुप्त पिन (केंद्रप्रमुखांसाठी):</label>
+                        <input type="text" id="regKendraPin" maxlength="6" inputmode="numeric" placeholder="उदा. 1234">
+                    </div>
+                    <div class="form-group">
+                        <label>केंद्राचे नाव (मराठीत):</label>
+                        <input type="text" id="regKendraName" placeholder="उदा. कोते">
+                    </div>
+                    <div class="form-group">
+                        <label>तालुका:</label>
+                        <input type="text" id="regTaluka" value="राधानगरी">
+                    </div>
+                    <div class="form-group">
+                        <label>जिल्हा:</label>
+                        <input type="text" id="regDistrict" value="कोल्हापूर">
+                    </div>
+                    <div class="form-group">
+                        <label>अहवाल शीर्षक (पंचायत समिती):</label>
+                        <input type="text" id="regDeptHeader" value="पंचायत समिती राधानगरी शिक्षण विभाग">
+                    </div>
+                </div>
+
+                <div style="margin-top:14px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <strong style="color:#1e3a8a;">केंद्रातील शाळांची यादी:</strong>
+                        <button type="button" class="btn-apply-coupon" onclick="addRegSchoolRow()">+ शाळा जोडा</button>
+                    </div>
+                    <div id="regSchoolsList"></div>
+                </div>
+
+                <div style="margin-top:14px; text-align:center;">
+                    <button type="button" class="btn-pay-green" style="padding:12px 28px;" onclick="saveKendraMasterToFirebase()">💾 केंद्र व शाळा यादी सेव्ह करा</button>
+                </div>
             </div>
         </div>
 
@@ -1158,42 +1287,21 @@
     </div>
 </div>
 
-<!-- Firebase Realtime Database SDK -->
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-
 <!-- Direct PDF Generation Libraries (html2canvas + jsPDF) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <script>
-    const firebaseConfig = {
-        apiKey: "AIzaSyDNvh0Bcl-1DqfNF1OPYUE_p_uNLsIXu64",
-        authDomain: "poshan-ahar-upyogita.firebaseapp.com",
-        databaseURL: "https://poshan-ahar-upyogita-default-rtdb.firebaseio.com",
-        projectId: "poshan-ahar-upyogita",
-        storageBucket: "poshan-ahar-upyogita.firebasestorage.app",
-        messagingSenderId: "1025419243995",
-        appId: "1:1025419243995:web:b376d9add6495e78dbb7fe"
-    };
-
-    let rtdb = null;
-    try {
-        if (typeof firebase !== "undefined") {
-            firebase.initializeApp(firebaseConfig);
-            rtdb = firebase.database();
-        }
-    } catch (err) {
-        console.error("Firebase Realtime DB init error:", err);
-    }
+    const DB_PRIMARY = "https://poshan-ahar-upyogita-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const DB_FALLBACK = "https://poshan-ahar-upyogita-default-rtdb.firebaseio.com";
 
     const RAZORPAY_PAYMENT_LINK_SCHOOL = "https://rzp.io/rzp/TqvqNynz";
-    const RAZORPAY_PAYMENT_LINK_KENDRA = ""; // ₹25 Razorpay link येईल तेव्हा येथे टाकता येईल
+    const RAZORPAY_PAYMENT_LINK_KENDRA = ""; // ₹25 link येईल तेव्हा येथे टाका
+    const RAZORPAY_PAYMENT_LINK_COMBO  = ""; // ₹199 Combo Pass link येईल तेव्हा येथे टाका
     const VALID_COUPON_CODE = "FREE100";
 
-    const PROFILE_STORAGE_KEY = "pm_poshan_school_profile_v14";
-    const PAID_UNLOCK_KEY = "pm_poshan_paid_unlocked";
-    const KENDRA_UNLOCK_KEY = "pm_poshan_kendra_unlocked";
+    const PROFILE_STORAGE_KEY = "pm_poshan_school_profile_v19";
+    const PAID_UNLOCK_KEY = "pm_poshan_paid_unlocked_v19";
 
     const ITEMS = [
         "तांदूळ", "मूगडाळ", "तूरडाळ", "मसूरडाळ", "मटकी", "वाटाणा",
@@ -1221,7 +1329,7 @@
         "चवळी": "चवळी",
         "हरभरा": "हरभरा",
         "वाटाणा": "वाटाणा",
-        "गरम मसाला": "गरम मसाला",
+        "गरम मसाला": "गरम<br>मसाला",
         "जिरे": "जिरे",
         "मोहरी": "मोहरी",
         "हळद": "हळद",
@@ -1229,7 +1337,7 @@
         "तेल": "तेल",
         "मीठ": "मीठ",
         "सोयाबीन वडी": "सोयावडी",
-        "मिरची पावडर": "मिरची पावडर"
+        "मिरची पावडर": "मिरची<br>पावडर"
     };
 
     const RECIPES_BY_GROUP = {
@@ -1286,12 +1394,17 @@
     let activeMainView = "1_5";
     let isCalendarOpen = false;
     let isPaidUnlocked = false;
+    let isSchoolComboActive = false;
     let isKendraUnlocked = false;
-    let cloudSyncTimer = null;
+    let isKendraComboActive = false;
     let prevLookupTimer = null;
+
+    let activeKendraMaster = null; // Loaded Kendra master in Kendra dashboard
+    let schoolKendraMaster = null; // Loaded Kendra master in School tab
     let currentKendraRecords = [];
 
     let schoolProfile = {
+        kendraCode: "",
         kendraName: "",
         schoolName: "",
         taluka: "राधानगरी",
@@ -1305,42 +1418,53 @@
 
     let calendarDays = [];
 
-    function toMicro(val) {
-        return Math.round((parseFloat(val) || 0) * 1000000);
+    // ==================== FIREBASE REST HELPER (FAST + NO HANG) ====================
+    async function fbRequest(path, method = "GET", bodyObj = null) {
+        const opts = { method };
+        if (bodyObj !== null) {
+            opts.headers = { "Content-Type": "application/json" };
+            opts.body = JSON.stringify(bodyObj);
+        }
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 9000);
+        opts.signal = controller.signal;
+
+        let res = await fetch(`${DB_PRIMARY}/${path}.json`, opts);
+        clearTimeout(timer);
+
+        if (res.status === 404) {
+            delete opts.signal;
+            res = await fetch(`${DB_FALLBACK}/${path}.json`, opts);
+        }
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return await res.json();
     }
 
-    function fromMicro(microVal) {
-        return microVal / 1000000;
-    }
-
+    function toMicro(val) { return Math.round((parseFloat(val) || 0) * 1000000); }
+    function fromMicro(microVal) { return microVal / 1000000; }
     function fmtClean(num) {
         const rounded = Math.round(num * 100000) / 100000;
         return Object.is(rounded, -0) ? "0" : String(rounded);
     }
-
-    function sanitizeFirebaseKey(str) {
-        return (str || "")
-            .trim()
-            .toLowerCase()
-            .replace(/[.#$\[\]/]/g, "_")
-            .replace(/\s+/g, "_");
+    function sanitizeKey(str) {
+        return (str || "").trim().toUpperCase().replace(/[.#$\[\]/\s]+/g, "_");
+    }
+    function sanitizeSchoolKey(str) {
+        return (str || "").trim().toLowerCase().replace(/[.#$\[\]/\s]+/g, "_");
     }
 
+    // ==================== SCHOOL PROFILE & MASTER DROPDOWN ====================
     function loadSchoolIdentity() {
         try {
             const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
-            if (raw) {
-                const parsed = JSON.parse(raw);
-                schoolProfile = { ...schoolProfile, ...parsed };
-            }
-        } catch (e) {
-            console.error("Profile load error", e);
-        }
+            if (raw) schoolProfile = { ...schoolProfile, ...JSON.parse(raw) };
+        } catch (e) {}
 
         currentGroup = schoolProfile.activeGroup || "1_5";
         activeMainView = currentGroup;
+        document.getElementById("schoolKendraCode").value = schoolProfile.kendraCode || "";
+        document.getElementById("kendraLoginCode").value = schoolProfile.kendraCode || "";
         document.getElementById("kendraName").value = schoolProfile.kendraName || "";
-        document.getElementById("kendraSearchName").value = schoolProfile.kendraName || "";
         document.getElementById("schoolName").value = schoolProfile.schoolName || "";
         document.getElementById("talukaName").value = schoolProfile.taluka || "राधानगरी";
         document.getElementById("districtName").value = schoolProfile.district || "कोल्हापूर";
@@ -1354,9 +1478,13 @@
         }
         syncGroupUI();
         syncPatFieldToUI();
+        if (schoolProfile.kendraCode) {
+            loadKendraMasterForSchool(true);
+        }
     }
 
     function saveSchoolIdentityOnly() {
+        schoolProfile.kendraCode = sanitizeKey(document.getElementById("schoolKendraCode").value);
         schoolProfile.kendraName = document.getElementById("kendraName").value;
         schoolProfile.schoolName = document.getElementById("schoolName").value;
         schoolProfile.taluka = document.getElementById("talukaName").value;
@@ -1366,9 +1494,87 @@
         schoolProfile.activeGroup = currentGroup;
         schoolProfile.activeMonth = parseInt(document.getElementById("monthSelect").value);
         schoolProfile.activeYear = parseInt(document.getElementById("yearSelect").value);
+        try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(schoolProfile)); } catch (e) {}
+    }
+
+    async function loadKendraMasterForSchool(silent = false) {
+        const kCode = sanitizeKey(document.getElementById("schoolKendraCode").value);
+        if (!kCode) {
+            if (!silent) alert("कृपया केंद्र कोड टाका (उदा. KOTE01)");
+            return;
+        }
+        document.getElementById("schoolKendraCode").value = kCode;
         try {
-            localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(schoolProfile));
-        } catch (e) {}
+            const master = await fbRequest(`kendra_master/${encodeURIComponent(kCode)}`);
+            if (!master) {
+                if (!silent) alert("हा केंद्र कोड सापडला नाही. कृपया केंद्रप्रमुखांकडून अचूक कोड घ्या.");
+                schoolKendraMaster = null;
+                document.getElementById("schoolNameSelect").style.display = "none";
+                document.getElementById("schoolName").style.display = "block";
+                return;
+            }
+            schoolKendraMaster = master;
+            document.getElementById("kendraName").value = master.kendraName || "";
+            document.getElementById("talukaName").value = master.taluka || "राधानगरी";
+            document.getElementById("districtName").value = master.district || "कोल्हापूर";
+            populateSchoolDropdown();
+            saveSchoolIdentityOnly();
+            updateReport();
+            await checkSchoolComboPass();
+            fetchPrevMonthClosingFromFirebase();
+        } catch (err) {
+            if (!silent) alert("केंद्र माहिती आणताना अडचण आली: " + err.message);
+        }
+    }
+
+    function populateSchoolDropdown() {
+        const sel = document.getElementById("schoolNameSelect");
+        const inp = document.getElementById("schoolName");
+        if (!schoolKendraMaster || !Array.isArray(schoolKendraMaster.schools) || schoolKendraMaster.schools.length === 0) {
+            sel.style.display = "none";
+            inp.style.display = "block";
+            return;
+        }
+        const filtered = schoolKendraMaster.schools.filter(s => currentGroup === "1_5" ? s.has15 : s.has68);
+        if (filtered.length === 0) {
+            sel.style.display = "none";
+            inp.style.display = "block";
+            return;
+        }
+        sel.style.display = "block";
+        inp.style.display = "none";
+        const savedName = schoolProfile.schoolName || "";
+        sel.innerHTML = `<option value="">-- तुमची शाळा निवडा --</option>` +
+            filtered.map(s => `<option value="${s.name}" ${s.name === savedName ? "selected" : ""}>${s.name}</option>`).join("");
+        if (sel.value) {
+            inp.value = sel.value;
+        }
+    }
+
+    function onSchoolDropdownSelect() {
+        const val = document.getElementById("schoolNameSelect").value;
+        document.getElementById("schoolName").value = val;
+        saveSchoolIdentityOnly();
+        updateReport();
+        fetchPrevMonthClosingFromFirebase();
+    }
+
+    async function checkSchoolComboPass() {
+        const kCode = sanitizeKey(document.getElementById("schoolKendraCode").value);
+        const year = parseInt(document.getElementById("yearSelect").value);
+        const month = parseInt(document.getElementById("monthSelect").value);
+        isSchoolComboActive = false;
+
+        if (kCode) {
+            try {
+                const passData = await fbRequest(`kendra_passes/${encodeURIComponent(kCode)}/${year}_${month}`);
+                if (passData && passData.comboActive === true) {
+                    isSchoolComboActive = true;
+                }
+            } catch (e) {}
+        }
+        document.getElementById("schoolComboBadge").style.display = isSchoolComboActive ? "block" : "none";
+        syncPaymentUIState();
     }
 
     function syncGroupUI() {
@@ -1379,12 +1585,6 @@
         if (activeMainView === "kendra") {
             document.getElementById("schoolViewSection").style.display = "none";
             document.getElementById("kendraViewSection").style.display = "block";
-            const kName = document.getElementById("kendraName").value.trim();
-            if (kName && !document.getElementById("kendraSearchName").value.trim()) {
-                document.getElementById("kendraSearchName").value = kName;
-            }
-            const taluka = document.getElementById("talukaName").value.trim() || "राधानगरी";
-            document.getElementById("kendraDeptHeader").value = `पंचायत समिती ${taluka} शिक्षण विभाग`;
         } else {
             document.getElementById("schoolViewSection").style.display = "block";
             document.getElementById("kendraViewSection").style.display = "none";
@@ -1398,6 +1598,7 @@
                 document.getElementById("repMainTitle").innerText = "प्रधानमंत्री पोषण शक्ती निर्माण योजना ६ ते ८ प्रपत्र ब";
                 document.getElementById("repPatLabel").innerText = "इ. ६ वी ते ८ वी चा पट:";
             }
+            populateSchoolDropdown();
         }
     }
 
@@ -1415,20 +1616,16 @@
             saveSchoolIdentityOnly();
             resetFreshMonthInputs();
             loadMonthWorkspace();
+            checkSchoolComboPass();
         } else {
             syncGroupUI();
-            if (document.getElementById("kendraSearchName").value.trim()) {
-                fetchKendraLiveData();
-            }
         }
     }
 
     function toggleCalendarSection() {
         isCalendarOpen = !isCalendarOpen;
-        const wrapper = document.getElementById("calendarSectionWrapper");
-        const btn = document.getElementById("toggleCalBtn");
-        wrapper.style.display = isCalendarOpen ? "block" : "none";
-        btn.innerText = isCalendarOpen
+        document.getElementById("calendarSectionWrapper").style.display = isCalendarOpen ? "block" : "none";
+        document.getElementById("toggleCalBtn").innerText = isCalendarOpen
             ? "📅 कॅलेंडर लपवा ▲"
             : "📅 स्थानिक सुट्टी किंवा दैनंदिन उपस्थिती बदलायची असल्यास येथे क्लिक करा ▼";
     }
@@ -1443,20 +1640,19 @@
                     <div class="stock-inputs-row">
                         <div>
                             <label>मागील शिल्लक (कि.ग्रॅ.)</label>
-                            <input type="number" step="0.001" inputmode="decimal" id="open_${idx}" value="" placeholder="0.000" oninput="updateReport(); scheduleCloudSync();">
+                            <input type="number" step="0.001" inputmode="decimal" id="open_${idx}" value="" placeholder="0.000" oninput="updateReport();">
                         </div>
                         <div>
                             <label>प्राप्त माल (कि.ग्रॅ.)</label>
-                            <input type="number" step="0.001" min="0" inputmode="decimal" id="rec_${idx}" value="" placeholder="0.000" oninput="updateReport(); scheduleCloudSync();">
+                            <input type="number" step="0.001" min="0" inputmode="decimal" id="rec_${idx}" value="" placeholder="0.000" oninput="updateReport();">
                         </div>
                     </div>
-                    <input type="text" class="stock-remark-input" id="rem_${idx}" value="" placeholder="शेरा (ऐच्छिक)" oninput="updateReport()">
+                    <input type="text" class="stock-remark-input" id="rem_${idx}" value="" placeholder="शेरा (ऐच्छिक)" oninput="updateReport();">
                 </div>
             `;
         });
     }
 
-    // Explicitly clears "धान्यादी माल प्राप्त दिनांक" and all "प्राप्त माल" inputs on fresh open or month change
     function resetFreshMonthInputs() {
         document.getElementById("receivedDate").value = "";
         ITEMS.forEach((_, idx) => {
@@ -1501,63 +1697,40 @@
                 if (isPublicHoliday(year, month, d)) isHoliday = true;
             }
 
-            calendarDays.push({
-                day: d,
-                dow: dow,
-                menuCode: menuCode,
-                isHoliday: isHoliday,
-                attendance: isHoliday ? 0 : pat
-            });
+            calendarDays.push({ day: d, dow, menuCode, isHoliday, attendance: isHoliday ? 0 : pat });
         }
 
         renderCalendarGrid(firstDayOfMonth);
         updateReport();
-        fetchPrevMonthClosingFromFirebase(false);
+        fetchPrevMonthClosingFromFirebase();
     }
 
     function schedulePrevMonthLookup() {
         if (prevLookupTimer) clearTimeout(prevLookupTimer);
-        prevLookupTimer = setTimeout(() => {
-            fetchPrevMonthClosingFromFirebase(false);
-        }, 900);
+        prevLookupTimer = setTimeout(() => fetchPrevMonthClosingFromFirebase(), 900);
     }
 
-    // Fetch previous month's closing balance from Firebase Realtime Database
-    async function fetchPrevMonthClosingFromFirebase(isManualClick) {
+    async function fetchPrevMonthClosingFromFirebase() {
         const statusEl = document.getElementById("prevMonthStatusText");
-        if (!rtdb) {
-            statusEl.innerHTML = "ℹ️ Firebase जोडणी उपलब्ध नाही. मागील शिल्लक स्वतः भरा (प्राप्त माल रिकामा ठेवला आहे).";
-            return;
-        }
-
-        const kName = document.getElementById("kendraName").value.trim();
+        const kCode = sanitizeKey(document.getElementById("schoolKendraCode").value) || sanitizeSchoolKey(document.getElementById("kendraName").value);
         const sName = document.getElementById("schoolName").value.trim();
         const year = parseInt(document.getElementById("yearSelect").value);
         const month = parseInt(document.getElementById("monthSelect").value);
 
-        let prevM = month - 1;
-        let prevY = year;
-        if (prevM < 0) {
-            prevM = 11;
-            prevY = year - 1;
-        }
+        let prevM = month - 1, prevY = year;
+        if (prevM < 0) { prevM = 11; prevY = year - 1; }
         const prevLabel = `${MONTH_NAMES_MR[prevM]} ${prevY}`;
 
-        if (!kName || !sName) {
-            statusEl.innerHTML = `ℹ️ <strong>${prevLabel}</strong> ची शिल्लक आणण्यासाठी वर केंद्र व शाळेचे नाव टाका. (प्राप्त माल रकाना रिकामा ठेवला आहे).`;
+        if (!kCode || !sName) {
+            statusEl.innerHTML = `ℹ️ <strong>${prevLabel}</strong> ची शिल्लक आणण्यासाठी केंद्र कोड व शाळा निवडा. (प्राप्त माल रकाना रिकामा ठेवला आहे).`;
             return;
         }
 
-        const kKey = sanitizeFirebaseKey(kName);
-        const sKey = sanitizeFirebaseKey(sName);
-        const path = `poshan_kendra/${kKey}/${prevY}_${prevM}/${currentGroup}_${sKey}`;
-
-        statusEl.innerHTML = `⏳ <strong>${prevLabel}</strong> ची शिल्लक Firebase मधून तपासत आहे...`;
+        const sKey = sanitizeSchoolKey(sName);
+        statusEl.innerHTML = `⏳ <strong>${prevLabel}</strong> ची शिल्लक तपासत आहे...`;
 
         try {
-            const snap = await rtdb.ref(path).once("value");
-            const prevData = snap.val();
-
+            const prevData = await fbRequest(`poshan_kendra/${encodeURIComponent(kCode)}/${prevY}_${prevM}/${currentGroup}_${encodeURIComponent(sKey)}`);
             if (prevData && prevData.closing) {
                 ITEMS.forEach((itemName, idx) => {
                     const val = prevData.closing[itemName];
@@ -1566,16 +1739,12 @@
                     }
                 });
                 updateReport();
-                statusEl.innerHTML = `✅ <strong>${prevLabel}</strong> ची शिल्लक Firebase मधून आपोआप भरली आहे. <strong>प्राप्त माल</strong> व <strong>प्राप्त दिनांक</strong> नवीन भरा.`;
+                statusEl.innerHTML = `✅ <strong>${prevLabel}</strong> ची शिल्लक आपोआप भरली आहे. <strong>प्राप्त माल</strong> व <strong>प्राप्त दिनांक</strong> नवीन भरा.`;
             } else {
-                statusEl.innerHTML = `ℹ️ Firebase वर <strong>${prevLabel}</strong> चा मागील रेकॉर्ड नाही. मागील शिल्लक व प्राप्त माल स्वतः टाइप करा.`;
-                if (isManualClick) {
-                    alert(`${prevLabel} चा डेटा Firebase वर सापडला नाही.`);
-                }
+                statusEl.innerHTML = `ℹ️ <strong>${prevLabel}</strong> चा मागील रेकॉर्ड नाही. मागील शिल्लक व प्राप्त माल स्वतः टाइप करा.`;
             }
         } catch (err) {
-            console.error("Prev month Firebase fetch error:", err);
-            statusEl.innerHTML = `⚠️ मागील शिल्लक आणताना अडचण आली (इंटरनेट तपासा).`;
+            statusEl.innerHTML = `ℹ️ मागील शिल्लक स्वतः भरा (इंटरनेट उपलब्ध नाही).`;
         }
     }
 
@@ -1585,9 +1754,7 @@
         const dayHeaders = ["रवि", "सोम", "मंगळ", "बुध", "गुरु", "शुक्र", "शनि"];
         grid.innerHTML = dayHeaders.map(h => `<div class="cal-day-header">${h}</div>`).join("");
 
-        for (let i = 0; i < firstDayOffset; i++) {
-            grid.innerHTML += `<div class="cal-cell empty"></div>`;
-        }
+        for (let i = 0; i < firstDayOffset; i++) grid.innerHTML += `<div class="cal-cell empty"></div>`;
 
         calendarDays.forEach((dObj, index) => {
             const recipeName = activeRecipes[dObj.menuCode]?.name || '';
@@ -1603,8 +1770,7 @@
                     <div class="stepper-box">
                         <button type="button" class="stepper-btn" ${dObj.isHoliday ? 'disabled' : ''} onclick="stepAttendance(${index}, -1)">-</button>
                         <input type="number" class="att-input" min="0" inputmode="numeric" value="${dObj.attendance}" 
-                            ${dObj.isHoliday ? 'disabled' : ''} 
-                            onchange="onAttendanceChange(${index}, this.value)">
+                            ${dObj.isHoliday ? 'disabled' : ''} onchange="onAttendanceChange(${index}, this.value)">
                         <button type="button" class="stepper-btn" ${dObj.isHoliday ? 'disabled' : ''} onclick="stepAttendance(${index}, 1)">+</button>
                     </div>
                     ${dObj.dow !== 0 ? `<button type="button" class="holiday-toggle-btn" onclick="toggleHoliday(${index})">${toggleLabel}</button>` : ''}
@@ -1614,42 +1780,31 @@
     }
 
     function stepAttendance(index, delta) {
-        let newVal = calendarDays[index].attendance + delta;
-        if (newVal < 0) newVal = 0;
-        calendarDays[index].attendance = newVal;
+        calendarDays[index].attendance = Math.max(0, calendarDays[index].attendance + delta);
         const year = parseInt(document.getElementById("yearSelect").value);
         const month = parseInt(document.getElementById("monthSelect").value);
         renderCalendarGrid(new Date(year, month, 1).getDay());
         updateReport();
-        scheduleCloudSync();
     }
 
     function toggleHoliday(index) {
         const pat = parseInt(document.getElementById("totalPat").value) || 0;
-        const dObj = calendarDays[index];
-        dObj.isHoliday = !dObj.isHoliday;
-        dObj.attendance = dObj.isHoliday ? 0 : pat;
-
+        calendarDays[index].isHoliday = !calendarDays[index].isHoliday;
+        calendarDays[index].attendance = calendarDays[index].isHoliday ? 0 : pat;
         const year = parseInt(document.getElementById("yearSelect").value);
         const month = parseInt(document.getElementById("monthSelect").value);
         renderCalendarGrid(new Date(year, month, 1).getDay());
         updateReport();
-        scheduleCloudSync();
     }
 
     function onAttendanceChange(index, val) {
-        let num = parseInt(val) || 0;
-        if (num < 0) num = 0;
-        calendarDays[index].attendance = num;
+        calendarDays[index].attendance = Math.max(0, parseInt(val) || 0);
         updateReport();
-        scheduleCloudSync();
     }
 
     function onPatChange() {
         const pat = parseInt(document.getElementById("totalPat").value) || 0;
-        calendarDays.forEach(dObj => {
-            if (!dObj.isHoliday) dObj.attendance = pat;
-        });
+        calendarDays.forEach(dObj => { if (!dObj.isHoliday) dObj.attendance = pat; });
         const year = parseInt(document.getElementById("yearSelect").value);
         const month = parseInt(document.getElementById("monthSelect").value);
         renderCalendarGrid(new Date(year, month, 1).getDay());
@@ -1657,6 +1812,7 @@
     }
 
     function computeCurrentReportObject() {
+        const kendraCode = sanitizeKey(document.getElementById("schoolKendraCode").value);
         const kendraName = document.getElementById("kendraName").value.trim();
         const schoolName = document.getElementById("schoolName").value.trim();
         const talukaName = document.getElementById("talukaName").value.trim();
@@ -1667,9 +1823,7 @@
         const recDate = document.getElementById("receivedDate").value.trim();
         const activeRecipes = RECIPES_BY_GROUP[currentGroup];
 
-        let workingDays = 0;
-        let cookedDays = 0;
-        let totalPresent = 0;
+        let workingDays = 0, cookedDays = 0, totalPresent = 0;
         let menuAttendanceSum = { P1:0, P2:0, P3:0, P4:0, P5:0, P6:0, P7:0, P8:0, P9:0, P10:0 };
 
         calendarDays.forEach(dObj => {
@@ -1678,72 +1832,41 @@
                 if (dObj.attendance > 0) {
                     cookedDays++;
                     totalPresent += dObj.attendance;
-                    if (menuAttendanceSum[dObj.menuCode] !== undefined) {
-                        menuAttendanceSum[dObj.menuCode] += dObj.attendance;
-                    }
+                    if (menuAttendanceSum[dObj.menuCode] !== undefined) menuAttendanceSum[dObj.menuCode] += dObj.attendance;
                 }
             }
         });
 
-        let openMap = {};
-        let recMap = {};
-        let totalMap = {};
-        let consumedMap = {};
-        let closingMap = {};
-        let remArr = [];
+        let openMap = {}, recMap = {}, totalMap = {}, consumedMap = {}, closingMap = {}, remArr = [];
 
         ITEMS.forEach((itemName, idx) => {
-            const rawOpen = document.getElementById(`open_${idx}`)?.value ?? "";
-            const rawRec = document.getElementById(`rec_${idx}`)?.value ?? "";
-            const remark = document.getElementById(`rem_${idx}`)?.value ?? "";
-
-            const openMicro = toMicro(rawOpen);
-            const recMicro = toMicro(rawRec);
+            const openMicro = toMicro(document.getElementById(`open_${idx}`)?.value ?? "");
+            const recMicro = toMicro(document.getElementById(`rec_${idx}`)?.value ?? "");
             const totalMicro = openMicro + recMicro;
-
             let consumedMicro = 0;
             for (const [mCode, totalStudentsForMenu] of Object.entries(menuAttendanceSum)) {
-                const perStudentRate = activeRecipes[mCode].q[itemName] || 0;
-                consumedMicro += Math.round(totalStudentsForMenu * perStudentRate * 1000000);
+                consumedMicro += Math.round(totalStudentsForMenu * (activeRecipes[mCode].q[itemName] || 0) * 1000000);
             }
-
             const closingMicro = totalMicro - consumedMicro;
-
             openMap[itemName] = fromMicro(openMicro);
             recMap[itemName] = fromMicro(recMicro);
             totalMap[itemName] = fromMicro(totalMicro);
             consumedMap[itemName] = fromMicro(consumedMicro);
             closingMap[itemName] = fromMicro(closingMicro);
-            remArr.push(remark);
+            remArr.push(document.getElementById(`rem_${idx}`)?.value ?? "");
         });
 
         return {
-            kendraName,
-            kendraKey: sanitizeFirebaseKey(kendraName),
-            schoolName,
-            schoolKey: sanitizeFirebaseKey(schoolName),
-            talukaName,
-            districtName,
-            group: currentGroup,
-            month: monthIdx,
-            year: year,
-            pat: pat,
-            workingDays: workingDays,
-            cookedDays: cookedDays,
-            totalPresent: totalPresent,
-            receivedDate: recDate,
-            open: openMap,
-            received: recMap,
-            total: totalMap,
-            consumed: consumedMap,
-            closing: closingMap,
-            remArr
+            kendraKey: kendraCode || sanitizeSchoolKey(kendraName),
+            kendraName, schoolName, schoolKey: sanitizeSchoolKey(schoolName),
+            talukaName, districtName, group: currentGroup, month: monthIdx, year,
+            pat, workingDays, cookedDays, totalPresent, receivedDate: recDate,
+            open: openMap, received: recMap, total: totalMap, consumed: consumedMap, closing: closingMap, remArr
         };
     }
 
     function updateReport() {
         const data = computeCurrentReportObject();
-
         document.getElementById("topWorkingDays").innerText = data.workingDays;
         document.getElementById("topCookedDays").innerText = data.cookedDays;
         document.getElementById("topTotalPresent").innerText = data.totalPresent;
@@ -1761,171 +1884,239 @@
         document.getElementById("repRecDate").innerText = data.receivedDate || "-";
 
         const repTbody = document.getElementById("repMainBody");
-        repTbody.innerHTML = "";
-
-        ITEMS.forEach((itemName, idx) => {
-            const openVal = data.open[itemName];
-            const recVal = data.received[itemName];
-            const totalVal = data.total[itemName];
-            const consumedVal = data.consumed[itemName];
+        repTbody.innerHTML = ITEMS.map((itemName, idx) => {
             const closingVal = data.closing[itemName];
-            const isNegative = closingVal < -0.00001;
-
-            repTbody.innerHTML += `
+            return `
                 <tr>
                     <td>${idx + 1}</td>
                     <td class="text-left">${itemName}</td>
-                    <td class="num-right">${openVal.toFixed(3)}</td>
-                    <td class="num-right">${recVal.toFixed(3)}</td>
-                    <td class="num-right">${totalVal.toFixed(3)}</td>
-                    <td class="num-right">${consumedVal.toFixed(3)}</td>
-                    <td class="num-right ${isNegative ? 'negative-stock' : ''}">${closingVal.toFixed(3)}</td>
+                    <td class="num-right">${data.open[itemName].toFixed(3)}</td>
+                    <td class="num-right">${data.received[itemName].toFixed(3)}</td>
+                    <td class="num-right">${data.total[itemName].toFixed(3)}</td>
+                    <td class="num-right">${data.consumed[itemName].toFixed(3)}</td>
+                    <td class="num-right ${closingVal < -0.00001 ? 'negative-stock' : ''}">${closingVal.toFixed(3)}</td>
                     <td>${data.remArr[idx]}</td>
                 </tr>
-            `;
-        });
-    }
-
-    function scheduleCloudSync() {
-        if (!rtdb) return;
-        const kName = document.getElementById("kendraName").value.trim();
-        const sName = document.getElementById("schoolName").value.trim();
-        const badge = document.getElementById("cloudSyncStatus");
-
-        if (!kName || !sName) {
-            badge.innerText = "☁️ केंद्र व शाळेचे नाव टाका";
-            return;
-        }
-
-        badge.innerText = "⏳ Firebase वर सेव्ह होत आहे...";
-        if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
-        cloudSyncTimer = setTimeout(() => {
-            syncReportToRealtimeDB();
-        }, 1000);
-    }
-
-    async function syncReportToRealtimeDB() {
-        if (!rtdb) return;
-        const data = computeCurrentReportObject();
-        if (!data.kendraKey || !data.schoolKey) return;
-
-        const path = `poshan_kendra/${data.kendraKey}/${data.year}_${data.month}/${data.group}_${data.schoolKey}`;
-        const badge = document.getElementById("cloudSyncStatus");
-
-        try {
-            await rtdb.ref(path).set({
-                kendraName: data.kendraName,
-                kendraKey: data.kendraKey,
-                schoolName: data.schoolName,
-                schoolKey: data.schoolKey,
-                talukaName: data.talukaName,
-                group: data.group,
-                month: data.month,
-                year: data.year,
-                pat: data.pat,
-                workingDays: data.workingDays,
-                cookedDays: data.cookedDays,
-                totalPresent: data.totalPresent,
-                receivedDate: data.receivedDate,
-                open: data.open,
-                received: data.received,
-                total: data.total,
-                consumed: data.consumed,
-                closing: data.closing,
-                updatedAt: firebase.database.ServerValue.TIMESTAMP
-            });
-            badge.innerText = "☁️ Firebase वर सेव्ह झाले ✓";
-        } catch (err) {
-            console.error("Realtime DB sync error:", err);
-            badge.innerText = "⚠️ सिंक त्रुटी (इंटरनेट तपासा)";
-        }
-    }
-
-    // ==================== KENDRA 8-REPORTS GENERATOR ====================
-    async function fetchKendraLiveData() {
-        if (!rtdb) {
-            alert("Firebase Realtime Database कनेक्शन उपलब्ध नाही.");
-            return;
-        }
-        const kInput = document.getElementById("kendraSearchName").value.trim();
-        if (!kInput) {
-            alert("कृपया केंद्राचे नाव टाइप करा (उदा. कोते)");
-            return;
-        }
-        const kKey = sanitizeFirebaseKey(kInput);
-        const month = parseInt(document.getElementById("kendraMonthSelect").value);
-        const year = parseInt(document.getElementById("kendraYearSelect").value);
-        const statusEl = document.getElementById("kendraLiveStatus");
-
-        statusEl.innerText = "⏳ डेटा आणत आहे...";
-
-        try {
-            const path = `poshan_kendra/${kKey}/${year}_${month}`;
-            const snapshot = await rtdb.ref(path).once("value");
-            const valObj = snapshot.val();
-
-            currentKendraRecords = [];
-            if (valObj) {
-                Object.entries(valObj).forEach(([childKey, rec]) => {
-                    currentKendraRecords.push({ id: childKey, fullPath: `${path}/${childKey}`, ...rec });
-                });
-            }
-
-            currentKendraRecords.sort((a, b) => (a.schoolName || "").localeCompare(b.schoolName || "", "mr"));
-
-            statusEl.innerText = `✅ ${currentKendraRecords.length} नोंदी प्राप्त`;
-            renderKendraSchoolChips();
-            renderAll8KendraReports();
-            syncKendraPaymentUIState();
-        } catch (err) {
-            console.error("Fetch Kendra error:", err);
-            statusEl.innerText = "❌ डेटा आणताना त्रुटी आली";
-            alert("डेटा आणताना अडचण आली: " + err.message);
-        }
-    }
-
-    async function deleteKendraRecord(fullPath, schoolName) {
-        if (!confirm(`"${schoolName}" ची ही नोंद केंद्र संकलनातून काढायची का?`)) return;
-        try {
-            await rtdb.ref(fullPath).remove();
-            fetchKendraLiveData();
-        } catch (e) {
-            alert("डिलीट करताना त्रुटी: " + e.message);
-        }
-    }
-
-    function renderKendraSchoolChips() {
-        const box = document.getElementById("kendraSchoolSummaryBox");
-        const countEl = document.getElementById("kendraFoundCount");
-        const chipsEl = document.getElementById("kendraSchoolChips");
-        const payBox = document.getElementById("kendraPayBox");
-
-        if (currentKendraRecords.length === 0) {
-            box.style.display = "block";
-            payBox.style.display = "none";
-            document.getElementById("printAll8Btn").style.display = "none";
-            countEl.innerText = "या केंद्रासाठी व महिन्यासाठी अद्याप कोणत्याही शाळेचा डेटा आढळला नाही.";
-            chipsEl.innerHTML = "";
-            return;
-        }
-
-        box.style.display = "block";
-        payBox.style.display = "block";
-        const g15 = currentKendraRecords.filter(r => r.group === "1_5");
-        const g68 = currentKendraRecords.filter(r => r.group === "6_8");
-        countEl.innerText = `एकूण जमा नोंदी: ${currentKendraRecords.length} (इ. १ ते ५: ${g15.length} शाळा | इ. ६ ते ८: ${g68.length} शाळा)`;
-
-        chipsEl.innerHTML = currentKendraRecords.map(r => {
-            const grpLabel = r.group === "1_5" ? "१-५" : "६-८";
-            return `
-                <div class="school-chip">
-                    <span>${r.schoolName} (${grpLabel})</span>
-                    <button type="button" title="नोंद काढा" onclick="deleteKendraRecord('${r.fullPath}', '${r.schoolName}')">×</button>
-                </div>
             `;
         }).join("");
     }
 
+    // ONLY called when school completes Payment / Coupon / Combo Pass Download (Final Submit!)
+    async function submitFinalSchoolDataToKendra() {
+        const data = computeCurrentReportObject();
+        if (!data.kendraKey || !data.schoolKey) return;
+
+        const path = `poshan_kendra/${encodeURIComponent(data.kendraKey)}/${data.year}_${data.month}/${data.group}_${encodeURIComponent(data.schoolKey)}`;
+        const badge = document.getElementById("cloudSyncStatus");
+
+        const payload = {
+            kendraName: data.kendraName,
+            kendraKey: data.kendraKey,
+            schoolName: data.schoolName,
+            schoolKey: data.schoolKey,
+            talukaName: data.talukaName,
+            group: data.group,
+            month: data.month,
+            year: data.year,
+            pat: data.pat,
+            workingDays: data.workingDays,
+            cookedDays: data.cookedDays,
+            totalPresent: data.totalPresent,
+            receivedDate: data.receivedDate,
+            open: data.open,
+            received: data.received,
+            total: data.total,
+            consumed: data.consumed,
+            closing: data.closing,
+            finalSubmitted: true,
+            updatedAt: Date.now()
+        };
+
+        try {
+            await fbRequest(path, "PUT", payload);
+            badge.innerText = "✅ अंतिम डेटा केंद्रात जमा झाला!";
+        } catch (err) {
+            console.error("Final submit error:", err);
+            badge.innerText = "⚠️ केंद्र सिंक प्रलंबित";
+        }
+    }
+
+    // ==================== KENDRA REGISTRATION & MASTER LIST ====================
+    function switchKendraMode(mode) {
+        document.getElementById("btnModeDash").classList.toggle("active", mode === "dash");
+        document.getElementById("btnModeReg").classList.toggle("active", mode === "reg");
+        document.getElementById("kendraDashPanel").style.display = mode === "dash" ? "block" : "none";
+        document.getElementById("kendraRegPanel").style.display = mode === "reg" ? "block" : "none";
+        if (mode === "reg" && document.getElementById("regSchoolsList").children.length === 0) {
+            addRegSchoolRow();
+            addRegSchoolRow();
+        }
+    }
+
+    function addRegSchoolRow(name = "", has15 = true, has68 = false) {
+        const list = document.getElementById("regSchoolsList");
+        const row = document.createElement("div");
+        row.className = "reg-school-row";
+        row.innerHTML = `
+            <input type="text" class="reg-s-name" value="${name}" placeholder="शाळेचे पूर्ण नाव (उदा. केंद्र शाळा कोते)">
+            <label><input type="checkbox" class="reg-s-15" ${has15 ? "checked" : ""}> १ ते ५</label>
+            <label><input type="checkbox" class="reg-s-68" ${has68 ? "checked" : ""}> ६ ते ८</label>
+            <button type="button" class="btn-del-row" onclick="this.parentElement.remove()">×</button>
+        `;
+        list.appendChild(row);
+    }
+
+    async function saveKendraMasterToFirebase() {
+        const kCode = sanitizeKey(document.getElementById("regKendraCode").value);
+        const pin = document.getElementById("regKendraPin").value.trim();
+        const kName = document.getElementById("regKendraName").value.trim();
+        const taluka = document.getElementById("regTaluka").value.trim();
+        const district = document.getElementById("regDistrict").value.trim();
+        const deptHeader = document.getElementById("regDeptHeader").value.trim();
+
+        if (!kCode || !pin || !kName) {
+            alert("कृपया केंद्र कोड, ४-अंकी पिन आणि केंद्राचे नाव भरा.");
+            return;
+        }
+
+        const rows = document.querySelectorAll("#regSchoolsList .reg-school-row");
+        const schools = [];
+        rows.forEach((r, idx) => {
+            const sName = r.querySelector(".reg-s-name").value.trim();
+            const has15 = r.querySelector(".reg-s-15").checked;
+            const has68 = r.querySelector(".reg-s-68").checked;
+            if (sName && (has15 || has68)) {
+                schools.push({ id: "s" + (idx + 1), name: sName, has15, has68 });
+            }
+        });
+
+        if (schools.length === 0) {
+            alert("कृपया किमान एक शाळा जोडा.");
+            return;
+        }
+
+        try {
+            await fbRequest(`kendra_master/${encodeURIComponent(kCode)}`, "PUT", {
+                kendraCode: kCode,
+                pin,
+                kendraName: kName,
+                taluka,
+                district,
+                deptHeader,
+                schools,
+                updatedAt: Date.now()
+            });
+            alert(`✅ केंद्र "${kName}" (${kCode}) यशस्वीरित्या नोंदवले गेले! आता तुमच्या केंद्रातील सर्व शिक्षकांना हा "${kCode}" कोड द्या.`);
+            document.getElementById("kendraLoginCode").value = kCode;
+            document.getElementById("kendraLoginPin").value = pin;
+            switchKendraMode("dash");
+        } catch (err) {
+            alert("केंद्र नोंदवताना त्रुटी आली: " + err.message);
+        }
+    }
+
+    // ==================== KENDRA LIVE DASHBOARD (PENDING VS SUBMITTED) ====================
+    async function openKendraDashboard() {
+        const kCode = sanitizeKey(document.getElementById("kendraLoginCode").value);
+        const pin = document.getElementById("kendraLoginPin").value.trim();
+        const month = parseInt(document.getElementById("kendraMonthSelect").value);
+        const year = parseInt(document.getElementById("kendraYearSelect").value);
+        const statusEl = document.getElementById("kendraLiveStatus");
+
+        if (!kCode || !pin) {
+            alert("कृपया केंद्र कोड आणि पिन टाका.");
+            return;
+        }
+
+        statusEl.innerText = "⏳ केंद्र तपासत आहे...";
+        try {
+            const master = await fbRequest(`kendra_master/${encodeURIComponent(kCode)}`);
+            if (!master) {
+                statusEl.innerText = "❌ केंद्र कोड सापडला नाही";
+                alert("हा केंद्र कोड नोंदवलेला नाही. कृपया 'नवीन केंद्र / शाळा यादी नोंदणी' टॅबमधून आधी केंद्र नोंदवा.");
+                return;
+            }
+            if (String(master.pin) !== String(pin)) {
+                statusEl.innerText = "❌ चुकीचा पिन";
+                alert("पिन चुकीचा आहे! कृपया योग्य पिन टाका.");
+                return;
+            }
+
+            activeKendraMaster = master;
+            statusEl.innerText = "⏳ शाळांचा डेटा आणत आहे...";
+
+            // Fetch submitted reports & active pass in parallel
+            const [valObj, passData] = await Promise.all([
+                fbRequest(`poshan_kendra/${encodeURIComponent(kCode)}/${year}_${month}`),
+                fbRequest(`kendra_passes/${encodeURIComponent(kCode)}/${year}_${month}`)
+            ]);
+
+            currentKendraRecords = [];
+            if (valObj && typeof valObj === "object") {
+                Object.entries(valObj).forEach(([childKey, rec]) => {
+                    if (rec && typeof rec === "object") {
+                        currentKendraRecords.push({ id: childKey, ...rec });
+                    }
+                });
+            }
+
+            isKendraComboActive = !!(passData && passData.comboActive);
+            isKendraUnlocked = !!(passData && (passData.comboActive || passData.kendraOnlyActive));
+
+            statusEl.innerText = `✅ ${master.kendraName} (${currentKendraRecords.length} जमा)`;
+            renderKendraStatusBoard();
+            syncKendraPaymentUIState();
+        } catch (err) {
+            statusEl.innerText = "❌ त्रुटी आली";
+            alert("डॅशबोर्ड उघडताना अडचण आली: " + err.message);
+        }
+    }
+
+    function renderKendraStatusBoard() {
+        if (!activeKendraMaster) return;
+        const wrap = document.getElementById("kendraStatusBoardWrapper");
+        wrap.style.display = "block";
+
+        const monthIdx = parseInt(document.getElementById("kendraMonthSelect").value);
+        const year = parseInt(document.getElementById("kendraYearSelect").value);
+        document.getElementById("kendraDashTitle").innerText = `🏢 केंद्र: ${activeKendraMaster.kendraName} (${MONTH_NAMES_MR[monthIdx]} ${year})`;
+
+        const submittedSet15 = new Set(currentKendraRecords.filter(r => r.group === "1_5").map(r => sanitizeSchoolKey(r.schoolName)));
+        const submittedSet68 = new Set(currentKendraRecords.filter(r => r.group === "6_8").map(r => sanitizeSchoolKey(r.schoolName)));
+
+        const schools15 = (activeKendraMaster.schools || []).filter(s => s.has15);
+        const schools68 = (activeKendraMaster.schools || []).filter(s => s.has68);
+
+        let sub15Count = 0, sub68Count = 0;
+
+        document.getElementById("statusBoard15").innerHTML = schools15.map(s => {
+            const isSub = submittedSet15.has(sanitizeSchoolKey(s.name));
+            if (isSub) sub15Count++;
+            return `
+                <div class="status-card ${isSub ? 'submitted' : 'pending'}">
+                    <strong>${s.name}</strong>
+                    <span class="status-pill ${isSub ? 'ok' : 'wait'}">${isSub ? '🟢 जमा' : '🔴 बाकी'}</span>
+                </div>
+            `;
+        }).join("") || "<div style='font-size:0.85rem;color:#64748b;'>शाळा नोंदवलेल्या नाहीत.</div>";
+
+        document.getElementById("statusBoard68").innerHTML = schools68.map(s => {
+            const isSub = submittedSet68.has(sanitizeSchoolKey(s.name));
+            if (isSub) sub68Count++;
+            return `
+                <div class="status-card ${isSub ? 'submitted' : 'pending'}">
+                    <strong>${s.name}</strong>
+                    <span class="status-pill ${isSub ? 'ok' : 'wait'}">${isSub ? '🟢 जमा' : '🔴 बाकी'}</span>
+                </div>
+            `;
+        }).join("") || "<div style='font-size:0.85rem;color:#64748b;'>शाळा नोंदवलेल्या नाहीत.</div>";
+
+        document.getElementById("kendraSummaryCounts").innerText =
+            `१-५: ${sub15Count}/${schools15.length} जमा | ६-८: ${sub68Count}/${schools68.length} जमा`;
+        document.getElementById("kendraPayBox").style.display = "block";
+    }
+
+    // ==================== 8 KENDRA REPORTS HTML BUILDERS ====================
     function buildKendraHeaderHTML(deptHeader, reportTitle, kendraName, classLabel, monthLabel) {
         return `
             <div class="kendra-hdr-top">
@@ -1943,8 +2134,7 @@
 
     function generateRiceCertificateHTML(records, group, kendraName, monthLabel, deptHeader, repId) {
         const classLabel = group === "1_5" ? "1 ली ते 5 वी" : "6 वी ते 8 वी";
-        let sumPat = 0, sumDays = 0, sumBenef = 0;
-        let sumOpenM = 0, sumRecM = 0, sumTotM = 0, sumUsedM = 0, sumBalM = 0;
+        let sumPat = 0, sumDays = 0, sumBenef = 0, sumOpenM = 0, sumRecM = 0, sumTotM = 0, sumUsedM = 0, sumBalM = 0;
 
         let rowsHTML = records.map((r, idx) => {
             const openM = toMicro(r.open?.["तांदूळ"] || 0);
@@ -1952,28 +2142,15 @@
             const totM = openM + recM;
             const usedM = toMicro(r.consumed?.["तांदूळ"] || 0);
             const balM = totM - usedM;
-
-            sumPat += (r.pat || 0);
-            sumDays += (r.cookedDays || 0);
-            sumBenef += (r.totalPresent || 0);
-            sumOpenM += openM;
-            sumRecM += recM;
-            sumTotM += totM;
-            sumUsedM += usedM;
-            sumBalM += balM;
-
+            sumPat += (r.pat || 0); sumDays += (r.cookedDays || 0); sumBenef += (r.totalPresent || 0);
+            sumOpenM += openM; sumRecM += recM; sumTotM += totM; sumUsedM += usedM; sumBalM += balM;
             const balVal = fromMicro(balM);
             return `
                 <tr>
-                    <td>${idx + 1}</td>
-                    <td class="school-col">${r.schoolName}</td>
-                    <td>${r.pat || 0}</td>
-                    <td>${r.cookedDays || 0}</td>
-                    <td>${r.totalPresent || 0}</td>
-                    <td>${fmtClean(fromMicro(openM))}</td>
-                    <td>${fmtClean(fromMicro(recM))}</td>
-                    <td>${fmtClean(fromMicro(totM))}</td>
-                    <td>${fmtClean(fromMicro(usedM))}</td>
+                    <td>${idx + 1}</td><td class="school-col">${r.schoolName}</td>
+                    <td>${r.pat || 0}</td><td>${r.cookedDays || 0}</td><td>${r.totalPresent || 0}</td>
+                    <td>${fmtClean(fromMicro(openM))}</td><td>${fmtClean(fromMicro(recM))}</td>
+                    <td>${fmtClean(fromMicro(totM))}</td><td>${fmtClean(fromMicro(usedM))}</td>
                     <td class="${balVal < -0.00001 ? 'negative-stock' : ''}">${fmtClean(balVal)}</td>
                 </tr>
             `;
@@ -1991,30 +2168,17 @@
                         <table class="kendra-table">
                             <thead>
                                 <tr>
-                                    <th style="width:45px;">अ.नं.</th>
-                                    <th style="min-width:190px;">शाळेचे नाव</th>
-                                    <th>पट</th>
-                                    <th>शा.पो.आ.<br>दिवस</th>
-                                    <th>लाभार्थी</th>
-                                    <th>मागील शिल्लक</th>
-                                    <th>प्राप्त</th>
-                                    <th>एकूण</th>
-                                    <th>शिजवलेला तांदूळ</th>
-                                    <th>शिल्लक</th>
+                                    <th style="width:45px;">अ.नं.</th><th style="min-width:190px;">शाळेचे नाव</th>
+                                    <th>पट</th><th>शा.पो.आ.<br>दिवस</th><th>लाभार्थी</th>
+                                    <th>मागील शिल्लक</th><th>प्राप्त</th><th>एकूण</th><th>शिजवलेला तांदूळ</th><th>शिल्लक</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 ${rowsHTML}
                                 <tr class="total-row">
-                                    <td></td>
-                                    <td>एकूण</td>
-                                    <td>${sumPat}</td>
-                                    <td>${sumDays}</td>
-                                    <td>${sumBenef}</td>
-                                    <td>${fmtClean(fromMicro(sumOpenM))}</td>
-                                    <td>${fmtClean(fromMicro(sumRecM))}</td>
-                                    <td>${fmtClean(fromMicro(sumTotM))}</td>
-                                    <td>${fmtClean(fromMicro(sumUsedM))}</td>
+                                    <td></td><td>एकूण</td><td>${sumPat}</td><td>${sumDays}</td><td>${sumBenef}</td>
+                                    <td>${fmtClean(fromMicro(sumOpenM))}</td><td>${fmtClean(fromMicro(sumRecM))}</td>
+                                    <td>${fmtClean(fromMicro(sumTotM))}</td><td>${fmtClean(fromMicro(sumUsedM))}</td>
                                     <td>${fmtClean(fromMicro(sumBalM))}</td>
                                 </tr>
                             </tbody>
@@ -2027,28 +2191,17 @@
 
     function generateExpenditureReportHTML(records, group, kendraName, monthLabel, deptHeader, repId) {
         const classLabel = group === "1_5" ? "1 ली ते 5 वी" : "6 वी ते 8 वी";
-        let sumPat = 0, sumDays = 0;
-        let colTotalsM = {};
+        let sumPat = 0, sumDays = 0, colTotalsM = {};
         KENDRA_EXP_ITEMS.forEach(k => colTotalsM[k] = 0);
 
         let rowsHTML = records.map((r, idx) => {
-            sumPat += (r.pat || 0);
-            sumDays += (r.cookedDays || 0);
+            sumPat += (r.pat || 0); sumDays += (r.cookedDays || 0);
             let itemCells = KENDRA_EXP_ITEMS.map(item => {
                 const m = toMicro(r.consumed?.[item] || 0);
                 colTotalsM[item] += m;
                 return `<td>${fmtClean(fromMicro(m))}</td>`;
             }).join("");
-
-            return `
-                <tr>
-                    <td>${idx + 1}</td>
-                    <td class="school-col">${r.schoolName}</td>
-                    <td>${r.pat || 0}</td>
-                    <td>${r.cookedDays || 0}</td>
-                    ${itemCells}
-                </tr>
-            `;
+            return `<tr><td>${idx + 1}</td><td class="school-col">${r.schoolName}</td><td>${r.pat || 0}</td><td>${r.cookedDays || 0}</td>${itemCells}</tr>`;
         }).join("");
 
         let colHeaders = KENDRA_EXP_ITEMS.map(item => `<th class="vertical-th">${KENDRA_SHORT_LABELS[item]}</th>`).join("");
@@ -2067,25 +2220,15 @@
                         <table class="kendra-table">
                             <thead>
                                 <tr>
-                                    <th>अ.नं.</th>
-                                    <th style="min-width:175px;">शाळेचे नाव</th>
-                                    <th>पट</th>
+                                    <th>अ.नं.</th><th style="min-width:175px;">शाळेचे नाव</th><th>पट</th>
                                     <th style="font-size:0.7rem;">अन्न<br>शिजवून<br>दिलेले<br>दिवस</th>
                                     ${colHeaders}
                                 </tr>
-                                <tr style="background:#f1f5f9;">
-                                    <th>1</th><th>2</th><th>3</th><th>4</th>${colNums}
-                                </tr>
+                                <tr style="background:#f1f5f9;"><th>1</th><th>2</th><th>3</th><th>4</th>${colNums}</tr>
                             </thead>
                             <tbody>
                                 ${rowsHTML}
-                                <tr class="total-row">
-                                    <td></td>
-                                    <td>एकूण</td>
-                                    <td>${sumPat}</td>
-                                    <td>${sumDays}</td>
-                                    ${totalCells}
-                                </tr>
+                                <tr class="total-row"><td></td><td>एकूण</td><td>${sumPat}</td><td>${sumDays}</td>${totalCells}</tr>
                             </tbody>
                         </table>
                     </div>
@@ -2105,15 +2248,7 @@
                 colTotalsM[item] += m;
                 return `<td>${fmtClean(fromMicro(m))}</td>`;
             }).join("");
-
-            return `
-                <tr>
-                    <td>${idx + 1}</td>
-                    <td class="school-col">${r.schoolName}</td>
-                    ${itemCells}
-                    <td>${r.receivedDate || "-"}</td>
-                </tr>
-            `;
+            return `<tr><td>${idx + 1}</td><td class="school-col">${r.schoolName}</td>${itemCells}<td>${r.receivedDate || "-"}</td></tr>`;
         }).join("");
 
         let colHeaders = KENDRA_REC_ITEMS.map(item => `<th>${KENDRA_SHORT_LABELS[item]}</th>`).join("");
@@ -2132,26 +2267,16 @@
                         <table class="kendra-table">
                             <thead>
                                 <tr>
-                                    <th rowspan="2">अ.नं.</th>
-                                    <th rowspan="2" style="min-width:175px;">शाळेचे नाव</th>
+                                    <th rowspan="2">अ.नं.</th><th rowspan="2" style="min-width:175px;">शाळेचे नाव</th>
                                     <th colspan="${KENDRA_REC_ITEMS.length}">प्राप्त धान्याची माहिती ( कि.ग्रॅम मध्ये )</th>
                                     <th rowspan="2">प्राप्त दिनांक</th>
                                 </tr>
-                                <tr>
-                                    ${colHeaders}
-                                </tr>
-                                <tr style="background:#f1f5f9;">
-                                    <th>1</th><th>2</th>${colNums}<th>${KENDRA_REC_ITEMS.length + 3}</th>
-                                </tr>
+                                <tr>${colHeaders}</tr>
+                                <tr style="background:#f1f5f9;"><th>1</th><th>2</th>${colNums}<th>${KENDRA_REC_ITEMS.length + 3}</th></tr>
                             </thead>
                             <tbody>
                                 ${rowsHTML}
-                                <tr class="total-row">
-                                    <td></td>
-                                    <td>एकूण</td>
-                                    ${totalCells}
-                                    <td></td>
-                                </tr>
+                                <tr class="total-row"><td></td><td>एकूण</td>${totalCells}<td></td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -2168,28 +2293,17 @@
 
         let rowsHTML = records.map((r, idx) => {
             let itemCells = itemsList.map(item => {
-                const openM = toMicro(r.open?.[item] || 0);
-                const recM = toMicro(r.received?.[item] || 0);
-                const usedM = toMicro(r.consumed?.[item] || 0);
-                const balM = (openM + recM) - usedM;
+                const balM = (toMicro(r.open?.[item] || 0) + toMicro(r.received?.[item] || 0)) - toMicro(r.consumed?.[item] || 0);
                 colTotalsM[item] += balM;
                 const balVal = fromMicro(balM);
                 return `<td class="${balVal < -0.00001 ? 'negative-stock' : ''}">${fmtClean(balVal)}</td>`;
             }).join("");
-
-            return `
-                <tr>
-                    <td>${idx + 1}</td>
-                    <td class="school-col">${r.schoolName}</td>
-                    ${itemCells}
-                </tr>
-            `;
+            return `<tr><td>${idx + 1}</td><td class="school-col">${r.schoolName}</td>${itemCells}</tr>`;
         }).join("");
 
         let colHeaders = itemsList.map(item => `<th>${KENDRA_SHORT_LABELS[item]}</th>`).join("");
         let colNums = itemsList.map((_, i) => `<th>${i + 24}</th>`).join("");
         let totalCells = itemsList.map(item => `<td>${fmtClean(fromMicro(colTotalsM[item]))}</td>`).join("");
-
         const mainTitle = `माहे ${monthLabel} अखेरची शिल्लक ( कि.ग्रॅम मध्ये )`;
 
         return `
@@ -2204,24 +2318,15 @@
                         <table class="kendra-table">
                             <thead>
                                 <tr>
-                                    <th rowspan="2">अ.नं.</th>
-                                    <th rowspan="2" style="min-width:175px;">शाळेचे नाव</th>
+                                    <th rowspan="2">अ.नं.</th><th rowspan="2" style="min-width:175px;">शाळेचे नाव</th>
                                     <th colspan="${itemsList.length}">${mainTitle}</th>
                                 </tr>
-                                <tr>
-                                    ${colHeaders}
-                                </tr>
-                                <tr style="background:#f1f5f9;">
-                                    <th>1</th><th>2</th>${colNums}
-                                </tr>
+                                <tr>${colHeaders}</tr>
+                                <tr style="background:#f1f5f9;"><th>1</th><th>2</th>${colNums}</tr>
                             </thead>
                             <tbody>
                                 ${rowsHTML}
-                                <tr class="total-row">
-                                    <td></td>
-                                    <td>एकूण</td>
-                                    ${totalCells}
-                                </tr>
+                                <tr class="total-row"><td></td><td>एकूण</td>${totalCells}</tr>
                             </tbody>
                         </table>
                     </div>
@@ -2232,16 +2337,16 @@
 
     function renderAll8KendraReports() {
         const container = document.getElementById("kendraReportsContainer");
-        if (currentKendraRecords.length === 0) {
+        if (!activeKendraMaster || currentKendraRecords.length === 0 || !isKendraUnlocked) {
             container.innerHTML = "";
             return;
         }
 
-        const kendraName = document.getElementById("kendraSearchName").value.trim();
+        const kendraName = activeKendraMaster.kendraName;
+        const deptHeader = activeKendraMaster.deptHeader || "पंचायत समिती राधानगरी शिक्षण विभाग";
         const monthIdx = parseInt(document.getElementById("kendraMonthSelect").value);
         const year = parseInt(document.getElementById("kendraYearSelect").value);
         const monthLabel = `${MONTH_NAMES_MR[monthIdx]} ${year}`;
-        const deptHeader = document.getElementById("kendraDeptHeader").value.trim() || "पंचायत समिती राधानगरी शिक्षण विभाग";
 
         const rec15 = currentKendraRecords.filter(r => r.group === "1_5");
         const rec68 = currentKendraRecords.filter(r => r.group === "6_8");
@@ -2259,69 +2364,34 @@
             html += generateReceivedReportHTML(rec68, "6_8", kendraName, monthLabel, deptHeader, "krep_6");
             html += generateClosingBalanceHTML(rec68, "6_8", kendraName, monthLabel, deptHeader, "krep_8");
         }
-
         container.innerHTML = html;
     }
 
-    // ==================== DIRECT PDF GENERATION ENGINE (NO PRINT DIALOG) ====================
+    // ==================== DIRECT PDF ENGINE ====================
     async function renderElementToPDFPage(pdf, element, orientation, isFirstPage) {
         const clone = element.cloneNode(true);
         const targetWidth = orientation === "portrait" ? 794 : 1123;
         const holder = document.createElement("div");
-        holder.style.position = "fixed";
-        holder.style.left = "0";
-        holder.style.top = "0";
-        holder.style.width = targetWidth + "px";
-        holder.style.height = "auto";
-        holder.style.overflow = "visible";
-        holder.style.background = "#ffffff";
-        holder.style.zIndex = "9990";
-        holder.style.pointerEvents = "none";
-
-        clone.style.width = targetWidth + "px";
-        clone.style.minWidth = targetWidth + "px";
-        clone.style.background = "#ffffff";
-        clone.style.padding = "18px";
+        holder.style.cssText = `position:fixed;left:0;top:0;width:${targetWidth}px;background:#fff;z-index:9990;pointer-events:none;`;
+        clone.style.cssText = `width:${targetWidth}px;min-width:${targetWidth}px;background:#fff;padding:18px;`;
         holder.appendChild(clone);
         document.body.appendChild(holder);
-
         await new Promise(r => setTimeout(r, 80));
 
         try {
             const canvas = await html2canvas(clone, {
-                scale: 1.8,
-                useCORS: true,
-                logging: false,
-                backgroundColor: "#ffffff",
-                width: targetWidth,
-                windowWidth: targetWidth
+                scale: 1.8, useCORS: true, logging: false, backgroundColor: "#ffffff",
+                width: targetWidth, windowWidth: targetWidth
             });
-
-            if (!isFirstPage) {
-                pdf.addPage("a4", orientation);
-            }
-
+            if (!isFirstPage) pdf.addPage("a4", orientation);
             const pageWidth = pdf.internal.pageSize.getWidth();
             const pageHeight = pdf.internal.pageSize.getHeight();
-            const margin = 8;
-            const maxW = pageWidth - margin * 2;
-            const maxH = pageHeight - margin * 2;
-
-            let imgW = maxW;
-            let imgH = (canvas.height * imgW) / canvas.width;
-
-            if (imgH > maxH) {
-                imgH = maxH;
-                imgW = (canvas.width * imgH) / canvas.height;
-            }
-
-            const xOffset = (pageWidth - imgW) / 2;
-            const imgData = canvas.toDataURL("image/jpeg", 0.95);
-            pdf.addImage(imgData, "JPEG", xOffset, margin, imgW, imgH);
+            const margin = 8, maxW = pageWidth - margin * 2, maxH = pageHeight - margin * 2;
+            let imgW = maxW, imgH = (canvas.height * imgW) / canvas.width;
+            if (imgH > maxH) { imgH = maxH; imgW = (canvas.width * imgH) / canvas.height; }
+            pdf.addImage(canvas.toDataURL("image/jpeg", 0.95), "JPEG", (pageWidth - imgW) / 2, margin, imgW, imgH);
         } finally {
-            if (holder && holder.parentNode) {
-                holder.parentNode.removeChild(holder);
-            }
+            if (holder.parentNode) holder.parentNode.removeChild(holder);
         }
     }
 
@@ -2330,34 +2400,28 @@
             alert("PDF लायब्ररी लोड होत आहे, कृपया २ सेकंदांनी पुन्हा प्रयत्न करा.");
             return;
         }
-
         const overlay = document.getElementById("pdfLoadingOverlay");
-        const msgEl = document.getElementById("pdfLoadingMsg");
-        msgEl.innerText = "प्रपत्र 'ब' ची १ पानाची A4 PDF तयार होत आहे...";
+        document.getElementById("pdfLoadingMsg").innerText = "प्रपत्र 'ब' PDF तयार होत आहे व केंद्रात अंतिम जमा होत आहे...";
         overlay.style.display = "flex";
 
         try {
-            // Fire-and-forget cloud sync so slow network never blocks PDF download
-            syncReportToRealtimeDB().catch(e => console.warn("Background sync:", e));
+            // Final Submit to Kendra ONLY on verified PDF download!
+            submitFinalSchoolDataToKendra().catch(e => console.warn("Submit bg:", e));
 
             const { jsPDF } = window.jspdf;
             const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-            const wrapper = document.getElementById("report-preview-wrapper");
+            await renderElementToPDFPage(pdf, document.getElementById("report-preview-wrapper"), "portrait", true);
 
-            await renderElementToPDFPage(pdf, wrapper, "portrait", true);
-
-            const monthIdx = parseInt(document.getElementById("monthSelect").value);
-            const monthName = MONTH_NAMES_MR[monthIdx];
+            const monthName = MONTH_NAMES_MR[parseInt(document.getElementById("monthSelect").value)];
             const groupLabel = currentGroup === "1_5" ? "1 ते 5" : "6 ते 8";
             pdf.save(`उपयोगिता_${groupLabel}_${monthName}.pdf`);
 
-            isPaidUnlocked = false;
-            try {
-                localStorage.removeItem(PAID_UNLOCK_KEY);
-            } catch (e) {}
+            if (!isSchoolComboActive) {
+                isPaidUnlocked = false;
+                try { localStorage.removeItem(PAID_UNLOCK_KEY); } catch (e) {}
+            }
             syncPaymentUIState();
         } catch (err) {
-            console.error("Direct PDF generation error:", err);
             alert("PDF तयार करताना त्रुटी आली: " + err.message);
         } finally {
             overlay.style.display = "none";
@@ -2366,16 +2430,9 @@
 
     async function downloadKendraReportPDF(targetId) {
         if (!isKendraUnlocked) {
-            alert("कृपया आधी ₹25 पेमेंट करा किंवा कूपन कोड (FREE100) वापरून केंद्र अहवाल अनलॉक करा.");
-            document.getElementById("kendraPayBox").scrollIntoView({ behavior: "smooth" });
+            alert("कृपया आधी पेमेंट करा किंवा वैध कूपन कोड वापरून केंद्र अहवाल अनलॉक करा.");
             return;
         }
-
-        if (!window.jspdf || !window.html2canvas) {
-            alert("PDF लायब्ररी लोड होत आहे, कृपया २ सेकंदांनी पुन्हा प्रयत्न करा.");
-            return;
-        }
-
         const overlay = document.getElementById("pdfLoadingOverlay");
         const msgEl = document.getElementById("pdfLoadingMsg");
         overlay.style.display = "flex";
@@ -2383,17 +2440,11 @@
         try {
             const { jsPDF } = window.jspdf;
             const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
-
-            const kendraName = document.getElementById("kendraSearchName").value.trim() || "केंद्र";
-            const monthIdx = parseInt(document.getElementById("kendraMonthSelect").value);
-            const monthName = MONTH_NAMES_MR[monthIdx];
+            const kendraName = activeKendraMaster?.kendraName || "केंद्र";
+            const monthName = MONTH_NAMES_MR[parseInt(document.getElementById("kendraMonthSelect").value)];
 
             if (targetId === "ALL") {
                 const sheets = document.querySelectorAll("#kendraReportsContainer .kendra-sheet");
-                if (sheets.length === 0) {
-                    overlay.style.display = "none";
-                    return;
-                }
                 for (let i = 0; i < sheets.length; i++) {
                     msgEl.innerText = `एकूण ${sheets.length} पैकी अहवाल ${i + 1} तयार होत आहे...`;
                     await renderElementToPDFPage(pdf, sheets[i], "landscape", i === 0);
@@ -2402,51 +2453,62 @@
             } else {
                 msgEl.innerText = "निवडलेला केंद्र अहवाल PDF तयार होत आहे...";
                 const sheetEl = document.getElementById(`sheet_${targetId}`);
-                if (!sheetEl) {
-                    overlay.style.display = "none";
-                    return;
+                if (sheetEl) {
+                    await renderElementToPDFPage(pdf, sheetEl, "landscape", true);
+                    pdf.save(`केंद्र_अहवाल_${targetId.replace("krep_", "")}_${kendraName}_${monthName}.pdf`);
                 }
-                await renderElementToPDFPage(pdf, sheetEl, "landscape", true);
-                const repNum = targetId.replace("krep_", "");
-                pdf.save(`केंद्र_अहवाल_${repNum}_${kendraName}_${monthName}.pdf`);
             }
         } catch (err) {
-            console.error("Kendra PDF generation error:", err);
             alert("केंद्र PDF तयार करताना त्रुटी आली: " + err.message);
         } finally {
             overlay.style.display = "none";
         }
     }
 
-    // ==================== COUPON & PAYMENT STATE MANAGEMENT ====================
+    // ==================== COUPON & PAYMENT STATE ====================
     function toggleCouponBox(rowId) {
         const row = document.getElementById(rowId);
         row.style.display = (row.style.display === "flex") ? "none" : "flex";
     }
 
-    function applyCoupon(target) {
-        const inputId = target === "school" ? "schoolCouponInput" : "kendraCouponInput";
-        const code = (document.getElementById(inputId).value || "").trim().toUpperCase();
+    async function applyCoupon(target) {
+        const inputEl = document.getElementById(target === "school" ? "schoolCouponInput" : "kendraCouponInput");
+        const code = (inputEl.value || "").trim().toUpperCase();
+        inputEl.value = "";
 
-        if (code === VALID_COUPON_CODE) {
-            if (target === "school") {
-                isPaidUnlocked = true;
-                try {
-                    localStorage.setItem(PAID_UNLOCK_KEY, "1");
-                } catch (e) {}
-                document.getElementById("paidBannerTitle").innerText = "🎟️ कूपन कोड लागू झाला (FREE100)!";
-                syncPaymentUIState();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-            } else {
-                isKendraUnlocked = true;
-                try {
-                    localStorage.setItem(KENDRA_UNLOCK_KEY, "1");
-                } catch (e) {}
-                syncKendraPaymentUIState();
-                alert("✅ कूपन कोड लागू झाला! आता तुम्ही सर्व ८ केंद्र PDF थेट डाउनलोड करू शकता.");
-            }
-        } else {
+        if (code !== VALID_COUPON_CODE) {
             alert("❌ चुकीचा कूपन कोड! कृपया योग्य कूपन कोड टाका.");
+            return;
+        }
+
+        if (target === "school") {
+            isPaidUnlocked = true;
+            try { localStorage.setItem(PAID_UNLOCK_KEY, "1"); } catch (e) {}
+            document.getElementById("schoolCouponRow").style.display = "none";
+            document.getElementById("paidBannerTitle").innerText = "🎟️ कूपन कोड लागू झाला!";
+            syncPaymentUIState();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+            if (!activeKendraMaster) {
+                alert("कृपया आधी केंद्र डॅशबोर्ड उघडा.");
+                return;
+            }
+            const month = parseInt(document.getElementById("kendraMonthSelect").value);
+            const year = parseInt(document.getElementById("kendraYearSelect").value);
+            try {
+                await fbRequest(`kendra_passes/${encodeURIComponent(activeKendraMaster.kendraCode)}/${year}_${month}`, "PUT", {
+                    comboActive: true,
+                    kendraOnlyActive: true,
+                    activatedAt: Date.now()
+                });
+                isKendraComboActive = true;
+                isKendraUnlocked = true;
+                document.getElementById("kendraCouponRow").style.display = "none";
+                syncKendraPaymentUIState();
+                alert("✅ कॉम्बो पास कूपन लागू झाला! आता या महिन्यासाठी सर्व शाळा मोफत PDF काढू शकतील आणि केंद्राचे ८ अहवाल अनलॉक झाले आहेत.");
+            } catch (e) {
+                alert("अनलॉक करताना त्रुटी आली: " + e.message);
+            }
         }
     }
 
@@ -2456,16 +2518,21 @@
         const bottomBtn = document.getElementById("bottomActionBtn");
         const couponWrap = document.getElementById("schoolCouponWrapper");
 
-        if (isPaidUnlocked) {
+        if (isPaidUnlocked || isSchoolComboActive) {
             topBanner.style.display = "block";
-            bottomInfo.innerText = "✅ अनलॉक झाले आहे! खालील बटण दाबून PDF थेट डाउनलोड करा";
-            bottomBtn.innerText = "📥 Download PDF";
+            document.getElementById("paidBannerTitle").innerText = isSchoolComboActive
+                ? "🌟 केंद्र कॉम्बो पास सक्रिय आहे!"
+                : "✅ अनलॉक झाले आहे!";
+            bottomInfo.innerText = "✅ अनलॉक झाले आहे! PDF डाउनलोड करताच डेटा केंद्रात अंतिम जमा होईल";
+            bottomBtn.innerText = "📥 Download PDF व केंद्रात जमा करा";
             couponWrap.style.display = "none";
         } else {
             topBanner.style.display = "none";
-            bottomInfo.innerText = "फक्त 17 रुपये मध्ये PDF डाउनलोड करा";
+            bottomInfo.innerText = "फक्त 17 रुपये मध्ये PDF डाउनलोड करा (आणि केंद्रात अंतिम जमा करा)";
             bottomBtn.innerText = "Pay Now";
             couponWrap.style.display = "block";
+            document.getElementById("schoolCouponInput").value = "";
+            document.getElementById("schoolCouponRow").style.display = "none";
         }
     }
 
@@ -2475,34 +2542,36 @@
         const printAllBtn = document.getElementById("printAll8Btn");
 
         if (isKendraUnlocked) {
-            statusText.innerText = "✅ केंद्र एकत्रीकरण अनलॉक झाले आहे! आता तुम्ही सर्व ८ अहवाल थेट PDF डाउनलोड करू शकता.";
+            statusText.innerText = isKendraComboActive
+                ? "🌟 संपूर्ण केंद्र कॉम्बो पास सक्रिय आहे! (सर्व शाळा मोफत PDF + ८ केंद्र अहवाल अनलॉक)"
+                : "✅ केंद्र एकत्रीकरण (८ अहवाल) अनलॉक झाले आहे!";
             actionsDiv.style.display = "none";
-            if (currentKendraRecords.length > 0) {
-                printAllBtn.style.display = "inline-block";
-            }
+            printAllBtn.style.display = currentKendraRecords.length > 0 ? "inline-block" : "none";
+            renderAll8KendraReports();
         } else {
-            statusText.innerText = "केंद्राचे सर्व ८ अहवाल PDF डाउनलोड करण्यासाठी फक्त 25 रुपये शुल्क आहे";
+            statusText.innerText = "केंद्राचे ८ अहवाल डाउनलोड करण्यासाठी किंवा संपूर्ण केंद्रासाठी कॉम्बो पास घेण्यासाठी खालील पर्याय निवडा:";
             actionsDiv.style.display = "block";
             printAllBtn.style.display = "none";
+            renderAll8KendraReports();
         }
     }
 
     function handleBottomButtonClick() {
-        if (isPaidUnlocked) {
+        if (isPaidUnlocked || isSchoolComboActive) {
             handleDirectSchoolPDFDownload();
         } else {
             saveSchoolIdentityOnly();
             updateReport();
-            syncReportToRealtimeDB();
             window.location.href = RAZORPAY_PAYMENT_LINK_SCHOOL;
         }
     }
 
-    function handleKendraPayClick() {
-        if (RAZORPAY_PAYMENT_LINK_KENDRA) {
-            window.location.href = RAZORPAY_PAYMENT_LINK_KENDRA;
+    function handleKendraPayClick(planType) {
+        const link = planType === "combo" ? RAZORPAY_PAYMENT_LINK_COMBO : RAZORPAY_PAYMENT_LINK_KENDRA;
+        if (link) {
+            window.location.href = link;
         } else {
-            alert("₹25 चे Razorpay पेमेंट पेज अद्याप जोडलेले नाही. चाचणीसाठी खालील 'कूपन कोड आहे का?' वर क्लिक करून FREE100 हा कोड वापरा.");
+            alert("पेमेंट पेज लवकरच जोडले जाईल. वैध कूपन कोड असल्यास खालील बॉक्समध्ये टाका.");
             toggleCouponBox("kendraCouponRow");
         }
     }
@@ -2511,36 +2580,16 @@
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("paid") === "1") {
             isPaidUnlocked = true;
-            try {
-                localStorage.setItem(PAID_UNLOCK_KEY, "1");
-            } catch (e) {}
-            document.getElementById("paidBannerTitle").innerText = "✅ पेमेंट यशस्वी झाले!";
+            try { localStorage.setItem(PAID_UNLOCK_KEY, "1"); } catch (e) {}
             const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
             window.history.replaceState({}, document.title, cleanUrl);
-        } else if (urlParams.get("kpaid") === "1") {
-            isKendraUnlocked = true;
-            try {
-                localStorage.setItem(KENDRA_UNLOCK_KEY, "1");
-            } catch (e) {}
-            const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
-            window.history.replaceState({}, document.title, cleanUrl);
-            switchMainTab("kendra");
         } else {
             try {
-                if (localStorage.getItem(PAID_UNLOCK_KEY) === "1") {
-                    isPaidUnlocked = true;
-                }
-                if (localStorage.getItem(KENDRA_UNLOCK_KEY) === "1") {
-                    isKendraUnlocked = true;
-                }
+                if (localStorage.getItem(PAID_UNLOCK_KEY) === "1") isPaidUnlocked = true;
             } catch (e) {}
         }
-
         syncPaymentUIState();
-        syncKendraPaymentUIState();
-        if (isPaidUnlocked) {
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
+        if (isPaidUnlocked) window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     window.onload = function() {
